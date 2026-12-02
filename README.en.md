@@ -1,0 +1,52 @@
+# vvd-claude-ui-design-skill
+
+[🇫🇷 Français](README.md) · 🇬🇧 English
+
+A Claude skill that applies UI/UX design principles when building, redesigning, or reviewing interfaces: visual hierarchy, progressive disclosure, state handling, microcopy, design systems, accessibility, and a final UX checklist.
+
+## Install
+
+In Claude Code, one command:
+
+```
+/plugin install vvd --marketplace villevd/vvd-claude-ui-design-skill
+```
+
+The repo is private, so `gh auth login` (or git) must already be set up with an account in the villevd org. To update: `/plugin marketplace update villevd`.
+
+## Use
+
+### Automatically
+
+Claude loads the skill on its own when a request is about interface design. Phrases that trigger it:
+
+- "Redesign this settings page"
+- "Build a login form"
+- "Review the UX of this screen"
+- "Improve the empty state and error messages"
+- "Make this dashboard feel better"
+
+### Explicitly
+
+Type the skill name in the message box:
+
+```
+/vvd:vvd-claude-ui-design-skill redesign the export dialog
+```
+
+### What it does
+
+For a UI task Claude will:
+
+1. Inspect the existing interface and code before changing anything.
+2. Simplify the user journey and set a clear primary action.
+3. Design every relevant state (empty, loading, error, success, disabled).
+4. Rewrite interface text in plain, human language.
+5. Reuse a consistent design system and meet accessibility basics.
+6. Check the result against the UX quality checklist and report its design decisions.
+
+### Tips
+
+- Say who the users are and what they want to do; the skill designs around goals.
+- Mention platform and existing branding so the result matches the product.
+- Ask for a review only ("audit this screen, don't change code") to get findings without edits.

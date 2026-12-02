@@ -1,0 +1,13 @@
+{
+  "name": "villevd",
+  "owner": {
+    "name": "villevd"
+  },
+  "plugins": [
+    {
+      "name": "vvd",
+      "source": "./",
+      "description": "UI/UX design principles skill for building, redesigning, and reviewing interfaces."
+    }
+  ]
+}

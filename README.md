@@ -4,19 +4,13 @@ Un skill Claude qui applique des principes de design UI/UX pour créer, refondre
 
 ## Installation
 
-Clonez le dépôt, puis copiez le dossier `vvd-claude-ui-design-skill` dans un dossier de skills :
+Dans Claude Code, une seule commande :
 
-- Personnel (tous les projets) : `%USERPROFILE%\.claude\skills\`
-- Un seul projet : `<projet>\.claude\skills\`
-
-PowerShell, installation personnelle :
-
-```powershell
-git clone https://github.com/villevd/vvd-claude-ui-design-skill.git
-Copy-Item -Recurse .\vvd-claude-ui-design-skill\vvd-claude-ui-design-skill $env:USERPROFILE\.claude\skills\
+```
+/plugin install vvd --marketplace villevd/vvd-claude-ui-design-skill
 ```
 
-Redémarrez Claude Code (ou ouvrez une nouvelle session) pour que le skill soit pris en compte. Pour le mettre à jour, faites un `git pull` du dépôt et copiez de nouveau le dossier.
+Le dépôt est privé : il faut que `gh auth login` (ou git) soit déjà configuré avec un compte de l'organisation villevd. Pour mettre à jour : `/plugin marketplace update villevd`.
 
 ## Utilisation
 
@@ -35,7 +29,7 @@ Claude charge le skill de lui-même quand la demande concerne le design d'interf
 Tapez le nom du skill dans la zone de message :
 
 ```
-/vvd-claude-ui-design-skill refais la boîte de dialogue d'exportation
+/vvd:vvd-claude-ui-design-skill refais la boîte de dialogue d'exportation
 ```
 
 ### Ce qu'il fait
@@ -64,19 +58,13 @@ A Claude skill that applies UI/UX design principles when building, redesigning, 
 
 ## Install
 
-Clone the repo, then copy the `vvd-claude-ui-design-skill` folder into a skills directory:
+In Claude Code, one command:
 
-- Personal (all projects): `%USERPROFILE%\.claude\skills\`
-- One project only: `<project>\.claude\skills\`
-
-PowerShell, personal install:
-
-```powershell
-git clone https://github.com/villevd/vvd-claude-ui-design-skill.git
-Copy-Item -Recurse .\vvd-claude-ui-design-skill\vvd-claude-ui-design-skill $env:USERPROFILE\.claude\skills\
+```
+/plugin install vvd --marketplace villevd/vvd-claude-ui-design-skill
 ```
 
-Restart Claude Code (or start a new session) so the skill is picked up. To update later, `git pull` the repo and copy the folder again.
+The repo is private, so `gh auth login` (or git) must already be set up with an account in the villevd org. To update: `/plugin marketplace update villevd`.
 
 ## Use
 
@@ -95,7 +83,7 @@ Claude loads the skill on its own when a request is about interface design. Phra
 Type the skill name in the message box:
 
 ```
-/vvd-claude-ui-design-skill redesign the export dialog
+/vvd:vvd-claude-ui-design-skill redesign the export dialog
 ```
 
 ### What it does

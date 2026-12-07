@@ -1,6 +1,6 @@
 ---
 name: ensure-high-quality
-description: Audits a project and brings it up to the owner's quality standard, then fixes what is missing. Covers build version and build timestamp shown in Settings > About, "new version available" banner, hot reload, one-click launch.bat, unique ports, AGENTS.md and handoff files for bots, logs to file, crash reports, backups, never losing user data or files, undo, URL state, remembered settings, favicon, CI and deploy, tests, OpenAPI docs, bilingual READMEs, changelog, Québec French. Use when the user says "ensure high quality", "quality pass", "audit this project", "bring this repo up to standard", "set up a new project", "make this project production ready", or starts a new app, even if they name only one of these items.
+description: Audits a project and brings it up to the owner's quality standard, then fixes what is missing. Covers build version and build timestamp shown in Settings > About, "new version available" banner, hot reload, one-click launch.bat, unique ports, AGENTS.md and handoff files for bots, server console and log file, browser console logging, crash reports, backups, never losing user data or files, undo, URL state, remembered settings, favicon, CI and deploy, tests, OpenAPI docs, bilingual READMEs, changelog, Québec French. Use when the user says "ensure high quality", "quality pass", "audit this project", "bring this repo up to standard", "set up a new project", "make this project production ready", or starts a new app, even if they name only one of these items.
 ---
 
 # Ensure high quality
@@ -56,43 +56,57 @@ Never break what works to satisfy the checklist: an item that does not fit the s
 
 ## Priority 4: observable and resilient
 
-17. **Logs to a file** with rotation (for example `logs/app.log`, 5 files of 10 MB), plus console. Log what the app is doing in words ("Encodage de 3 vidéos, 2/3"), never just a PID. A log view in the app with a "Copier l'erreur" button.
-18. **Crash report**: write a lock or heartbeat file on start, remove it on clean exit. On the next start, if it is still there, show what happened in plain language (Python exception, out of memory, killed by Windows or by the user) with the tail of the log.
-19. **Never hang silently.** Any wait longer than about 1 s shows what is happening, progress and ETA. When a backend is slow, the UI says which step it is on. When a dependency is unreachable, the error names it and how to start it ("vvd-404-links injoignable : lancez-le avec launch.bat").
-20. **Resource limits**: heavy jobs (Whisper, AI models, video encoding) cap CPU threads and memory, lower batch size when the machine struggles, and never freeze the PC. Load models on demand and unload when idle.
-21. **Cache expensive work** (downloads, textures, baked graphs, AI results) on disk with the date fetched; never refetch what has not changed. Every number shows where it comes from and when it was fetched; stale data says it is stale.
+17. **Server console and log file** (reference: Photothèque, `vvd-photo-metadata/src/vvd_photo/logging_config.py`). One `setup_logging()` call, idempotent, called by every entry point, configures the app's root logger:
+   - **Every line reads like a table row**: timestamp on every line (no blank repeated times), colored level, then `module.function:line` padded to a fixed width, then the message. Use Rich (`RichHandler`) or the stack's equivalent (Serilog/Spectre.Console, pino-pretty, chalk), with a plain fallback when it is missing. Bright colors, short caller column so an 80-column PowerShell window does not wrap.
+   - **One handler set for everything**: framework loggers (uvicorn, Kestrel, Express) go through the same console and file handlers, so their lines also get a clock; no line printed twice.
+   - **Rotating file** (`logs/app.log`, size and count from settings) with the same format. Survive Windows rollover failures (file open in an editor or by OneDrive): back off instead of flooding tracebacks. Test runs never write to the real log.
+   - **In-memory ring buffer** (last ~1000 lines with a sequence number) served by `GET /api/logs?since=<seq>`, so the app shows a live log console without tailing a file.
+   - **Messages say what is happening in words** ("Encodage de 3 vidéos, 2/3"), never just a PID. A "Copier l'erreur" button next to errors in the app.
+   - **Startup banner** with the app name (ASCII art is welcome), version, URL and port, then a clear "ready" line once it accepts requests. Attention panels (Rich boxes: ACTION REQUIRED, FAILED, DONE) for anything the operator must answer or must not miss.
+   - **Companion programs** (workers, sidecar servers) each run in their own titled console window that shows their name, mirrors output to their own log file, and stays open on crash so the error can be read.
+18. **Browser console as a debugger** (reference: Photothèque `web/static/app.js`):
+   - **Wrap `fetch` once** (and XHR/WebSocket if used): every request logs `[app:net] #12 -> POST /api/x {body preview}` and its reply `#12 <- 200 in 34.5ms`; failures use `console.warn`/`console.error` with the response body (truncated). Silence high-frequency polls unless they fail or are slow. `AbortError` from a superseded request is not an error.
+   - **Tagged lines per area**: `[app:connectivity]`, `[app:url]`, `[app:select]`... so a filter in DevTools isolates one subsystem.
+   - **Connectivity watch**: a server heartbeat (SSE or poll); after a few seconds without it, show a "waiting" overlay, then a disconnect overlay, and log why. A planned server restart is announced and not shown as a crash.
+   - **Console banner** matching the server's, printed on parse and a "ready" one on `load`, wrapped in try/catch so it can never break the page.
+   - Capture `window.onerror` and `unhandledrejection`, log them tagged, and show a non-blocking error toast.
+   - **Request telemetry**: server middleware records each request's latency and nested spans in a ring buffer (`/api/telemetry/requests`), shown on a Performance page so a slow call explains itself. Skip the telemetry and log endpoints themselves.
+19. **Crash report** (reference: Photothèque `crash_report.py`): a single-instance lock writes a pid file on start and removes it on every clean exit path. If it is still there on the next start, the previous run died; read the tail of the previous log, and log once, in plain language, what happened (Python exception with its type, out of memory, killed by Windows or by the user, power loss). A heuristic summary first; an AI summary of a long stack trace is optional and goes through the AI proxy.
+20. **Never hang silently.** Any wait longer than about 1 s shows what is happening, progress and ETA. When a backend is slow, the UI says which step it is on. When a dependency is unreachable, the error names it and how to start it ("vvd-404-links injoignable : lancez-le avec launch.bat").
+21. **Resource limits**: heavy jobs (Whisper, AI models, video encoding) cap CPU threads and memory, lower batch size when the machine struggles, and never freeze the PC. Load models on demand and unload when idle.
+22. **Cache expensive work** (downloads, textures, baked graphs, AI results) on disk with the date fetched; never refetch what has not changed. Every number shows where it comes from and when it was fetched; stale data says it is stale.
 
 ## Priority 5: the UX baseline every app shares
 
 The full UI rules live in the `vvd-claude-ui-design-skill` skill; load it for any UI work. At project level, check:
 
-22. **URL state**: every page, tab, filter, sort, search, open dialog or item has its own URL or query param, so a refresh or a shared link restores the exact view. Clean URLs (no `.html`).
-23. **Remembered choices**: toggles, view modes, column widths, last search and expanded sections persist (local storage or settings file) and survive navigation away and back.
-24. **Favicon**: an SVG plus `.ico` (and apple-touch icon for web), same mark as the app header icon; page `<title>` and meta description set. No 404 on `/favicon.ico` in the console.
-25. **Settings page** with: About (item 7), theme Clair / Sombre / Auto following the OS by default, language (French first), and the app's own preferences.
-26. **Every action gives feedback**: buttons show pressed, loading (spinner on the button itself) and done or error states.
-27. **Québec French UI**, French first, text in i18n files, Québec typography, no em dashes, no all-caps labels. Proper nouns of Val-d'Or spelled right ("la Ville de Val-d'Or").
-28. **Smoke tests in the browser**: a Playwright (or equivalent) script opens every page, clicks the main controls, and fails on console errors, 404s, overflowing or overlapping elements. Look at the result at phone and desktop widths, light and dark.
+23. **URL state**: every page, tab, filter, sort, search, open dialog or item has its own URL or query param, so a refresh or a shared link restores the exact view. Clean URLs (no `.html`).
+24. **Remembered choices**: toggles, view modes, column widths, last search and expanded sections persist (local storage or settings file) and survive navigation away and back.
+25. **Favicon**: an SVG plus `.ico` (and apple-touch icon for web), same mark as the app header icon; page `<title>` and meta description set. No 404 on `/favicon.ico` in the console.
+26. **Settings page** with: About (item 7), theme Clair / Sombre / Auto following the OS by default, language (French first), and the app's own preferences.
+27. **Every action gives feedback**: buttons show pressed, loading (spinner on the button itself) and done or error states.
+28. **Québec French UI**, French first, text in i18n files, Québec typography, no em dashes, no all-caps labels. Proper nouns of Val-d'Or spelled right ("la Ville de Val-d'Or").
+29. **Smoke tests in the browser**: a Playwright (or equivalent) script opens every page, clicks the main controls, and fails on console errors, 404s, overflowing or overlapping elements. Look at the result at phone and desktop widths, light and dark.
 
 ## Priority 6: shipping
 
-29. **CI on every push**: install, typecheck or lint, unit tests, build. On `main`, deploy. Private repos use self-hosted runners set up with `github-self-hosted-runner-tools` (`setup-runner.ps1`, `ci-step.sh`); never a per-repo copy of the runner script.
-30. **The build stamps CI data** into item 7 (run number, run URL) and the app shows the CI status next to the version when it is deployed.
-31. **Tests for logic**, next to the code, asserting outcomes; lifecycle edge cases (restart, rejoin, reload mid-job) get explicit tests. No live network calls.
-32. **HTTP APIs**: OpenAPI spec generated from the code, browsable docs with Scalar at `/docs`, async endpoints, streaming or progress for long jobs (percent, ETA), pagination on lists.
+30. **CI on every push**: install, typecheck or lint, unit tests, build. On `main`, deploy. Private repos use self-hosted runners set up with `github-self-hosted-runner-tools` (`setup-runner.ps1`, `ci-step.sh`); never a per-repo copy of the runner script.
+31. **The build stamps CI data** into item 7 (run number, run URL) and the app shows the CI status next to the version when it is deployed.
+32. **Tests for logic**, next to the code, asserting outcomes; lifecycle edge cases (restart, rejoin, reload mid-job) get explicit tests. No live network calls.
+33. **HTTP APIs**: OpenAPI spec generated from the code, browsable docs with Scalar at `/docs`, async endpoints, streaming or progress for long jobs (percent, ETA), pagination on lists.
 
 ## Priority 7: docs and repo
 
-33. **READMEs**: `README.md` in Québec French and `README.en.md` in English, each with a language switch line at the top (`🇫🇷 Français · [🇬🇧 English](README.en.md)`), what the project does and why, one screenshot, how to install and run (the exact `launch.bat` command), and the license. GitHub repo description in French and English. Images in the README load.
-34. **`CHANGELOG.md`**: dated `## YYYY-MM-DD` sections, newest on top, one user-facing line per change with an `fr:` line when bilingual.
-35. **License** file present and matching the README.
+34. **READMEs**: `README.md` in Québec French and `README.en.md` in English, each with a language switch line at the top (`🇫🇷 Français · [🇬🇧 English](README.en.md)`), what the project does and why, one screenshot, how to install and run (the exact `launch.bat` command), and the license. GitHub repo description in French and English. Images in the README load.
+35. **`CHANGELOG.md`**: dated `## YYYY-MM-DD` sections, newest on top, one user-facing line per change with an `fr:` line when bilingual.
+36. **License** file present and matching the README.
 
 ## In the villevd ecosystem (only when the project belongs to it)
 
-36. **AI calls go through `vvd-ai-proxy`** (OpenAI-compatible endpoint), local models first; never call OpenAI or Gemini directly, never escalate to a paid provider unless the request says it is urgent.
-37. **Visible in the control center** (`vvd` dashboard): health endpoint, version, uptime, start/restart, logs, shared telemetry.
-38. **Shared vocabulary**: use `vvd-lexique` for Val-d'Or names and Québec expressions in any transcription or AI text.
-39. **Deploys** under alderoberge.com or villevd.ca own only their path; never touch another path or the shared zone.
+37. **AI calls go through `vvd-ai-proxy`** (OpenAI-compatible endpoint), local models first; never call OpenAI or Gemini directly, never escalate to a paid provider unless the request says it is urgent.
+38. **Visible in the control center** (`vvd` dashboard): health endpoint, version, uptime, start/restart, logs, shared telemetry.
+39. **Shared vocabulary**: use `vvd-lexique` for Val-d'Or names and Québec expressions in any transcription or AI text.
+40. **Deploys** under alderoberge.com or villevd.ca own only their path; never touch another path or the shared zone.
 
 ## Report format
 

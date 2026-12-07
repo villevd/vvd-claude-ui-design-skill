@@ -109,7 +109,17 @@ Create and maintain a consistent design system suited to the product's purpose, 
 - Keep buttons, inputs, dropdowns, checkboxes, dialogs, tables, navigation, tooltips, notifications, and status indicators visually consistent.
 - Do not impose a visual style without considering the existing product identity and platform conventions.
 
-## 7. Avoid generic AI-generated design
+## 7. Component reuse and composition
+
+Before generating new UI code, search the codebase for existing component files using common patterns:
+
+- Directories: `components/`, `ui/`, `lib/ui/`, `src/components/`, `src/ui/`
+- File extensions: `*.tsx`, `*.jsx`, `*.vue`, `*.svelte`, `*.astro`
+- Export patterns: named exports, default exports, `export const`, `export function`, `export class`
+
+Present a brief list of matching components with their props/usage (infer from TypeScript types, PropTypes, or JSDoc), and ask if the user wants to extend or compose them instead of creating from scratch. Prefer composition over duplication.
+
+## 8. Avoid generic AI-generated design
 
 Do not default to a generic dashboard aesthetic. Avoid:
 

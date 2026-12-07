@@ -50,3 +50,13 @@ For a UI task Claude will:
 - Say who the users are and what they want to do; the skill designs around goals.
 - Mention platform and existing branding so the result matches the product.
 - Ask for a review only ("audit this screen, don't change code") to get findings without edits.
+
+## Second skill: ensure-high-quality
+Audits a project and brings it up to standard: build version and build time in Settings > About, "new version available" banner, hot reload, one-click `launch.bat`, `AGENTS.md` and handoff files for agents, logs to file, crash report, backups, never losing files or input, undo, URL state, favicon, CI, OpenAPI docs, bilingual READMEs and a changelog.
+
+Claude first reports a table (pass, fail, n/a), then fixes the failures in priority order.
+
+```
+/vvd:ensure-high-quality
+```
+Phrases that trigger it: "Ensure high quality", "Do a quality pass", "Set up this new project".

@@ -50,3 +50,13 @@ Pour une tâche d'interface, Claude va :
 - Dites qui sont les utilisateurs et ce qu'ils veulent accomplir : le skill conçoit autour des objectifs.
 - Mentionnez la plateforme et l'image de marque existante pour que le résultat s'harmonise avec le produit.
 - Demandez une révision seulement (« audite cet écran, ne modifie pas le code ») pour obtenir des constats sans modifications.
+
+## Deuxième skill : ensure-high-quality
+Audite un projet et le met au niveau : version et heure de compilation dans Réglages > À propos, bannière « Nouvelle version disponible », rechargement à chaud, `launch.bat` en un clic, `AGENTS.md` et fichiers de passation pour les agents, journaux dans un fichier, rapport de plantage, sauvegardes, aucune perte de fichiers ni de saisie, annulation, état dans l'URL, favicon, CI, documentation OpenAPI, README bilingues et journal des modifications.
+
+Claude présente d'abord un tableau (réussi, échec, sans objet), puis corrige les échecs par ordre de priorité.
+
+```
+/vvd:ensure-high-quality
+```
+Phrases qui le déclenchent : « Assure la qualité de ce projet », « Fais une passe qualité », « Prépare ce nouveau projet ».

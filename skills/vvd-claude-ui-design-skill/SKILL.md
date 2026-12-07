@@ -187,6 +187,18 @@ Expose technical substeps only when they help the user understand progress or re
 - Preserve alignment and hierarchy during resizing.
 - Use available screen space efficiently.
 
+### Zero tolerance for cut-off and overlapping elements
+
+Clipped or colliding content is the most visible defect a user can see. Treat it as a bug, never as polish left for later.
+
+- Never truncate content the user needs to read (times, titles, places, names, numbers, labels). Wrap onto more lines, shrink the type with a floor, or give the container more room. Ellipsis (`text-overflow`) is only for secondary text that is also available in full elsewhere (tooltip, detail view).
+- Every card must fit its content at the smallest size it can be given. If it cannot, hide the least important parts (container queries or a size tier) rather than letting them overflow or collide.
+- A container with `overflow: hidden` must have padding or inset so nothing touches the edge: text, focus rings, shadows, selected outlines and large numerals can all be sliced by the box that holds them.
+- Never let fixed-size boxes, absolutely positioned elements, floating controls (toolbars, badges, chips) or `position: sticky` layers sit on top of content. Reserve their space in the layout.
+- Give flex and grid children `min-width: 0` and a real wrapping strategy; test with the longest realistic string, not the sample one.
+- Do not stack decoration (seasonal effects, ambient glow, particles) over readable content.
+- Spare space must be distributed on purpose. A large empty hole inside a card, or a tiny element lost in a large panel, is also a layout bug: cap the size of sparse cards or balance their content.
+
 For desktop applications, respect the expectations of professional desktop software rather than blindly applying mobile or web patterns.
 
 ## 12. Accessibility
@@ -240,7 +252,7 @@ Do not merely restyle a fundamentally confusing interface. Rethink its structure
 11. Fix usability, visual, accessibility, and functional issues.
 12. Verify existing functionality remains intact.
 
-A task is not complete just because the code compiles.
+A task is not complete just because the code compiles. Editing CSS and reporting "fixed" without having looked at the rendered result is not done: open the real screen (browser pane, screenshot) at the user's real window size (large kiosk and wall displays included, not only a laptop), then scan every card for cut-off text, clipped outlines, overlaps, and empty holes. If the screen cannot be opened, say so plainly and fix the problem at the source (a tool that returns "retry", a server on the wrong port) instead of delivering unchecked changes. When the user sends a screenshot, every visible defect in it is in scope, not only the one they named; look at the whole image and list what you find before fixing.
 
 ## 16. UX quality checklist
 
@@ -257,6 +269,10 @@ Before finishing any interface task, verify:
 - [ ] Errors provide actionable recovery options.
 - [ ] Destructive actions have appropriate safeguards.
 - [ ] Layouts handle resizing and long content.
+- [ ] No text is cut off or ellipsized when the user needs it, and no outline, shadow or numeral is clipped by its container.
+- [ ] No element overlaps another (toolbars, badges, chips, decorations included).
+- [ ] No card has a large empty hole or a tiny lost element.
+- [ ] I looked at the rendered screen at the real display size, and checked the whole screenshot the user sent.
 - [ ] Visual styling is consistent.
 - [ ] Accessibility requirements are respected.
 - [ ] Interactive elements provide appropriate feedback.

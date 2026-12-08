@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08
+- The UI design skill now ends each response with a short "Design rationale": 3 to 5 key choices, one sentence each.
+  fr: Le skill de design d'interface termine maintenant chaque réponse par une courte justification de ses choix de design : 3 à 5 choix clés, une phrase chacun.
+
 ## 2026-12-07
 - `ensure-high-quality` now checks for Photothèque-style debugging: aligned colored server console, rotating log file, live log endpoint, browser console that traces every request, connectivity overlay and crash report.
   fr: `ensure-high-quality` vérifie maintenant le débogage façon Photothèque : console serveur alignée et colorée, journal rotatif, journal en direct, console du navigateur qui trace chaque requête, alerte de connexion et rapport de plantage.

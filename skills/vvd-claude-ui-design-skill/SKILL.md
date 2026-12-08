@@ -286,7 +286,20 @@ Before finishing any interface task, verify:
 
 Exercise independent design judgment. Unless told otherwise, do not limit a UI/UX request to superficial changes. You may reorganize layouts, simplify workflows, rewrite interface text, consolidate redundant controls, improve navigation, introduce reusable components, replace ineffective interaction patterns, remove unnecessary visual elements, improve accessibility, and refine the visual identity.
 
-Preserve explicit user requirements, product identity, functional capabilities, and data integrity. Make reasonable, reversible decisions independently, and ask for clarification only when a consequential decision cannot be safely inferred. After implementation, communicate significant design decisions, assumptions, and remaining limitations.
+Preserve explicit user requirements, product identity, functional capabilities, and data integrity. Make reasonable, reversible decisions independently, and ask for clarification only when a consequential decision cannot be safely inferred. After implementation, communicate assumptions and remaining limitations, and explain the key design decisions as described in section 18.
+
+## 18. Design rationale in every response
+
+End every response that designs, builds, changes, or reviews an interface with a short "Design rationale" section, with the heading in the user's language. List the 3 to 5 choices that most affect the user, one sentence each, naming the choice and the reason for it. In a review, explain the main recommendations instead.
+
+Example:
+
+> **Design rationale**
+> - The primary action uses a filled button so it stands out from secondary actions.
+> - The error message sits inline with its field so the user sees what to fix in context.
+> - The loading skeleton matches the content structure so nothing shifts when data arrives.
+
+Be specific to this interface: no generic principles, no list of files changed, and no claim about something not actually done. If a tiny change involved fewer than 3 real choices, list only those rather than padding.
 
 ## Final standard
 

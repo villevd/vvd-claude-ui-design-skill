@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-09
+- Both skills now standardize page titles as "App name · Page" with a middle dot, in the page's language (for example "Management · Brand", "Autobots · Marque").
+  fr: Les deux skills standardisent les titres de page sous la forme « Nom de l’app · Page » avec un point médian, dans la langue de la page (par exemple « Management · Brand », « Autobots · Marque »).
 - Both skills now require `/brand`, `/changelog` and `/tests` pages in every web app, and URLs that change as the user interacts (open menu, dialog, tab, filter, selection) so a refresh restores the same state.
   fr: Les deux skills exigent maintenant des pages `/brand`, `/changelog` et `/tests` dans chaque application web, et des URL qui changent selon les interactions (menu ouvert, boîte de dialogue, onglet, filtre, sélection) pour qu’un rafraîchissement retrouve le même état.
 - The design skill now requires every table to have icons, sortable headers, search and editable columns, bans ALL CAPS in buttons, pills and headers, and adds rules on provenance, remembered state, URL state and shared tokens learned from the other VVD projects.

@@ -104,3 +104,7 @@ I paste each command into a fresh PowerShell window, so every command:
 - **What it is:** A Claude Code plugin (marketplace `villevd`) with the UI/UX design skill in `skills/vvd-claude-ui-design-skill/SKILL.md`.
 - Bump the plugin version in `.claude-plugin/` when the skill changes, so `/plugin marketplace update villevd` picks it up.
 - UX rules that apply to every project belong in this skill, not in one project's AGENTS.md.
+- **Run:** none (no app, no server). Test a skill change by running `claude plugin marketplace update villevd`, then `claude plugin update vvd@villevd`, and restarting Claude Code.
+- **Check:** `.github/workflows/ci.yml` parses the two plugin JSON files and checks each `SKILL.md` front matter. Run the same script locally with `node scripts/check.mjs`.
+- **Changelog file:** `CHANGELOG.md`.
+- **Known failures:** none. The repo is public, so CI runs on GitHub-hosted runners, not self-hosted ones.

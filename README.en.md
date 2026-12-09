@@ -12,7 +12,7 @@ In Claude Code, one command:
 /plugin install vvd --marketplace villevd/vvd-claude-ui-design-skill
 ```
 
-The repo is private, so `gh auth login` (or git) must already be set up with an account in the villevd org. To update: `/plugin marketplace update villevd`.
+The repo is public: no account is needed. To update: `/plugin marketplace update villevd`.
 
 ## Use
 

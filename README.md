@@ -12,7 +12,7 @@ Dans Claude Code, une seule commande :
 /plugin install vvd --marketplace villevd/vvd-claude-ui-design-skill
 ```
 
-Le dépôt est privé : il faut que `gh auth login` (ou git) soit déjà configuré avec un compte de l'organisation villevd. Pour mettre à jour : `/plugin marketplace update villevd`.
+Le dépôt est public : aucun compte n'est requis. Pour mettre à jour : `/plugin marketplace update villevd`.
 
 ## Utilisation
 

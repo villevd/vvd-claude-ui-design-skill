@@ -108,6 +108,13 @@ Create and maintain a consistent design system suited to the product's purpose, 
 - Prefer reusable components over one-off styling.
 - Keep buttons, inputs, dropdowns, checkboxes, dialogs, tables, navigation, tooltips, notifications, and status indicators visually consistent.
 - Do not impose a visual style without considering the existing product identity and platform conventions.
+- Put the tokens first: one block at the top of the stylesheet holding neutral surfaces, one accent for action and selection, semantic colors that only ever mean success, warning, error, and a single type scale and spacing scale (4px grid). Everything below uses them.
+- Reuse the project's shared components; never restyle a component inside one screen. Put every UI string in the i18n files so a missing key fails the build, and test that no text is hardcoded.
+- Hover, press and selection change color only, never size or position.
+
+### No ALL CAPS
+
+Never use all capitals in the interface: not in buttons, pills, badges, chips, table headers, section labels, tabs, menus, wordmarks or toasts. Write sentence case ("Start transfer", "Last modified"). Do not use `text-transform: uppercase` (or `small-caps`) and do not type words in capitals, including in letter-spaced micro labels. Acronyms that are normally capitals (PDF, USB, QR) stay as they are. Review existing code for `text-transform: uppercase` and remove it.
 
 ## 7. Avoid generic AI-generated design
 
@@ -201,7 +208,35 @@ Clipped or colliding content is the most visible defect a user can see. Treat it
 
 For desktop applications, respect the expectations of professional desktop software rather than blindly applying mobile or web patterns.
 
-## 12. Accessibility
+## 12. Data tables
+
+Every table, in every app, is a working tool, not a static grid. Build it once as a shared component and reuse it everywhere (storage's `SortHeader` and column state, management's shared table engine).
+
+- **Icons.** Give each row a leading icon or avatar that identifies the kind of thing (file type, provider, status), icons on column headers where they help scanning, and icons on row actions. Icons come with text or an accessible name, never alone for anything important.
+- **Sortable.** Click a header to sort, click again to reverse, show the active column and direction with a chevron, shift-click to add a second sort. Sort numbers as numbers and dates as dates.
+- **Searchable.** A search box above the table filters rows as you type; `/` focuses it. It matches every visible field, not just the first column. Show the match count and a "Clear search" action in the empty result.
+- **Editable columns.** The user can show or hide columns, reorder them, resize them, and reset the view. The choice is remembered per table (and per user where accounts exist). Offer a compact and comfortable density toggle.
+- **Export.** "Export CSV" downloads exactly the rows shown, in the sort and filter order. Prefix cells starting with `=`, `+`, `-` or `@` so a spreadsheet does not run them.
+- **Keyboard.** Arrow keys move between cells; headers are buttons with focus rings.
+- **Footer.** Totals only for numeric columns, counting only cells that have a value.
+- **Status.** Use a dot or icon plus a word, never color alone. A feature that is simply not installed or not configured is quiet grey, not red: red means something failed.
+- **No zebra, no heavy header chips.** Light row separators, sentence-case headers, numbers right-aligned in a tabular font.
+- Empty table: say why it is empty and give the next action. Loading: skeleton rows. Error: keep the last good rows visible.
+
+## 13. Trust, provenance and remembered state
+
+- **Say where a number comes from and when.** Show the source and fetch time of figures that come from outside the screen (a "fetched 10:42" caption, a tooltip, a provenance chip). A missing value reads "not reported", never `0`, `-` or a guess.
+- **Never show an estimate as confirmed.** Keep exact values and estimates visually distinct and labelled (an estimated window is not an exact date).
+- **Every view is a link.** Page, tab, filter, sort, open item and selected event live in the URL so a link restores the view. A shared link to an item opens it and highlights it for a moment, even if the current filters would have hidden it; add a "Copy link" action to cards.
+- **Remember choices.** Reopen on the last tab, keep the last filters, columns and density, and remember wizard answers, scoped per browser. Offer "Reset view" where memory could confuse.
+- **One name per thing.** The nav label and the page title use the same word ("Runs", not "Workflow runs" in one place and "Runs" in another).
+- **A disabled control explains itself** with a tooltip or caption stating the reason. A failed action leaves the screen exactly as it was and says what failed. Actions that change something outside the screen ask first and show what will change.
+- **Show the work as it happens.** For long visual jobs (stitching, scanning, syncing) draw live progress and let the user zoom, pan and hover to link the same item across views, rather than a spinner.
+- **Show connectivity honestly.** When the local server or network goes away, say so in plain words ("Server went down") and recover on its own when it returns.
+- **Fewer chrome bands.** One top bar, not a dark header plus a grey nav plus a banner before the content. Big KPI numbers carry their own context (a proportion bar, a label next to the number), and leave no dead gap below them.
+- **Cards share one design.** In a feed, use one card layout in a uniform 4, 3, 2 or 1 column grid, the whole card is the link, filters appear as removable chips, and the sort order is a visible choice.
+
+## 14. Accessibility
 
 Accessibility is a baseline requirement, built in from the start.
 
@@ -214,7 +249,7 @@ Accessibility is a baseline requirement, built in from the start.
 - Keep disabled states understandable.
 - Support assistive technologies where the framework permits.
 
-## 13. Motion and animation
+## 15. Motion and animation
 
 - Keep transitions short and purposeful.
 - Use motion to communicate relationships and state changes.
@@ -224,7 +259,7 @@ Accessibility is a baseline requirement, built in from the start.
 
 If an animation does not improve the experience, remove it.
 
-## 14. Technical implementation
+## 16. Technical implementation
 
 - Inspect the existing codebase and architecture first; understand the real functionality before changing its presentation.
 - Preserve existing behavior, integrations, and safety mechanisms; reuse existing backend logic.
@@ -237,7 +272,7 @@ If an animation does not improve the experience, remove it.
 
 Do not merely restyle a fundamentally confusing interface. Rethink its structure, workflow, and information hierarchy when necessary.
 
-## 15. Workflow for significant UI/UX tasks
+## 17. Workflow for significant UI/UX tasks
 
 1. Understand the user's actual goal.
 2. Inspect the existing interface and implementation.
@@ -254,7 +289,7 @@ Do not merely restyle a fundamentally confusing interface. Rethink its structure
 
 A task is not complete just because the code compiles. Editing CSS and reporting "fixed" without having looked at the rendered result is not done: open the real screen (browser pane, screenshot) at the user's real window size (large kiosk and wall displays included, not only a laptop), then scan every card for cut-off text, clipped outlines, overlaps, and empty holes. If the screen cannot be opened, say so plainly and fix the problem at the source (a tool that returns "retry", a server on the wrong port) instead of delivering unchecked changes. When the user sends a screenshot, every visible defect in it is in scope, not only the one they named; look at the whole image and list what you find before fixing.
 
-## 16. UX quality checklist
+## 18. UX quality checklist
 
 Before finishing any interface task, verify:
 
@@ -273,7 +308,12 @@ Before finishing any interface task, verify:
 - [ ] No element overlaps another (toolbars, badges, chips, decorations included).
 - [ ] No card has a large empty hole or a tiny lost element.
 - [ ] I looked at the rendered screen at the real display size, and checked the whole screenshot the user sent.
-- [ ] Visual styling is consistent.
+- [ ] Visual styling is consistent, built from shared tokens and components.
+- [ ] No ALL CAPS anywhere (buttons, pills, headers, labels); no `text-transform: uppercase`.
+- [ ] Every table has icons, sortable headers, search, and editable (show, hide, reorder, resize) columns that are remembered.
+- [ ] Numbers from outside say their source and time; estimates are labelled; missing values read "not reported".
+- [ ] The view (page, tab, filter, sort, open item) is in the URL.
+- [ ] A disabled control says why, and a failed action leaves the screen unchanged.
 - [ ] Accessibility requirements are respected.
 - [ ] Interactive elements provide appropriate feedback.
 - [ ] All controls perform their intended actions.
@@ -282,7 +322,7 @@ Before finishing any interface task, verify:
 - [ ] No placeholder data or unfinished components remain.
 - [ ] The rendered result has been visually inspected when possible.
 
-## 17. Design autonomy
+## 19. Design autonomy
 
 Exercise independent design judgment. Unless told otherwise, do not limit a UI/UX request to superficial changes. You may reorganize layouts, simplify workflows, rewrite interface text, consolidate redundant controls, improve navigation, introduce reusable components, replace ineffective interaction patterns, remove unnecessary visual elements, improve accessibility, and refine the visual identity.
 

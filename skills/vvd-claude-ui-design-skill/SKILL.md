@@ -227,7 +227,8 @@ Every table, in every app, is a working tool, not a static grid. Build it once a
 
 - **Say where a number comes from and when.** Show the source and fetch time of figures that come from outside the screen (a "fetched 10:42" caption, a tooltip, a provenance chip). A missing value reads "not reported", never `0`, `-` or a guess.
 - **Never show an estimate as confirmed.** Keep exact values and estimates visually distinct and labelled (an estimated window is not an exact date).
-- **Every view is a link.** Page, tab, filter, sort, open item and selected event live in the URL so a link restores the view. A shared link to an item opens it and highlights it for a moment, even if the current filters would have hidden it; add a "Copy link" action to cards.
+- **Every view is a link, and the URL changes as the user interacts.** Page, tab, filter, sort, search text, open menu, drawer, dialog, expanded section and selected item are written to the URL the moment they change, so a refresh, Back or a pasted link returns to the same state (open menu included). Push a history entry for navigation and overlays (Back closes the dialog), replace it for typing and dragging, and omit defaults to keep URLs short.
+- **Standard pages.** Every web app has `/brand` (living style guide from the real tokens and components), `/changelog` (the changelog in the user's language, newest first) and `/tests` (the latest generated test report). See `ensure-high-quality`. A shared link to an item opens it and highlights it for a moment, even if the current filters would have hidden it; add a "Copy link" action to cards.
 - **Remember choices.** Reopen on the last tab, keep the last filters, columns and density, and remember wizard answers, scoped per browser. Offer "Reset view" where memory could confuse.
 - **One name per thing.** The nav label and the page title use the same word ("Runs", not "Workflow runs" in one place and "Runs" in another).
 - **A disabled control explains itself** with a tooltip or caption stating the reason. A failed action leaves the screen exactly as it was and says what failed. Actions that change something outside the screen ask first and show what will change.
@@ -312,7 +313,8 @@ Before finishing any interface task, verify:
 - [ ] No ALL CAPS anywhere (buttons, pills, headers, labels); no `text-transform: uppercase`.
 - [ ] Every table has icons, sortable headers, search, and editable (show, hide, reorder, resize) columns that are remembered.
 - [ ] Numbers from outside say their source and time; estimates are labelled; missing values read "not reported".
-- [ ] The view (page, tab, filter, sort, open item) is in the URL.
+- [ ] The URL changes as I interact (menu, dialog, tab, filter, sort, selection); after a refresh the same state returns.
+- [ ] The app has `/brand`, `/changelog` and `/tests` pages.
 - [ ] A disabled control says why, and a failed action leaves the screen unchanged.
 - [ ] Accessibility requirements are respected.
 - [ ] Interactive elements provide appropriate feedback.

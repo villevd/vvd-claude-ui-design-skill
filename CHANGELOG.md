@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-09
+- Both skills now require `/brand`, `/changelog` and `/tests` pages in every web app, and URLs that change as the user interacts (open menu, dialog, tab, filter, selection) so a refresh restores the same state.
+  fr: Les deux skills exigent maintenant des pages `/brand`, `/changelog` et `/tests` dans chaque application web, et des URL qui changent selon les interactions (menu ouvert, boîte de dialogue, onglet, filtre, sélection) pour qu’un rafraîchissement retrouve le même état.
 - The design skill now requires every table to have icons, sortable headers, search and editable columns, bans ALL CAPS in buttons, pills and headers, and adds rules on provenance, remembered state, URL state and shared tokens learned from the other VVD projects.
   fr: Le skill de design exige maintenant que chaque tableau ait des icônes, des en-têtes triables, une recherche et des colonnes modifiables, interdit les MAJUSCULES dans les boutons, pastilles et en-têtes, et ajoute des règles sur la provenance, la mémoire des choix, l’état dans l’URL et les jetons partagés, tirées des autres projets VVD.
 

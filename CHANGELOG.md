@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- Both skills now require three more standard pages for every web app: `/status` (is everything working now), `/health` (version, uptime, dependencies) and `/performance` (measured response times and Core Web Vitals).
+  fr: Les deux skills exigent maintenant trois pages standard de plus pour toute app web : `/status` (tout fonctionne-t-il maintenant), `/health` (version, disponibilité, dépendances) et `/performance` (temps de réponse mesurés et Core Web Vitals).
 - New skill `prepare-open-source`: audits a project for secrets, personal data and private hostnames, moves private values into secrets, adds the license, sorts the folder and builds a fresh public history without ever pushing for you.
   fr: Nouveau skill `prepare-open-source` : audite un projet (secrets, données personnelles, noms d’hôtes privés), déplace les valeurs privées dans des secrets, ajoute la licence, range le dossier et construit un nouvel historique public sans jamais pousser à votre place.
 

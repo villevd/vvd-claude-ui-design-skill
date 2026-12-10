@@ -68,3 +68,7 @@ Prepares a private project for publication: scans the files and the git history 
 /vvd:prepare-open-source
 ```
 Phrases that trigger it: "Prepare open source", "Make this repo public", "Is this safe to publish?".
+
+## License
+
+This project is released under the MIT License. See [LICENSE](LICENSE).

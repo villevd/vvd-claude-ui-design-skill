@@ -68,3 +68,7 @@ Prépare un projet privé à la publication : analyse les fichiers et l'historiq
 /vvd:prepare-open-source
 ```
 Phrases qui le déclenchent : « Prépare l'ouverture du code », « Rends ce dépôt public », « Est-ce sécuritaire de publier? ».
+
+## Licence
+
+Ce projet est publié sous la licence MIT. Voir le fichier [LICENSE](LICENSE).

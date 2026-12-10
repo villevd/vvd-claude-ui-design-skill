@@ -263,6 +263,7 @@ Clipped or colliding content is the most visible defect a user can see. Treat it
 - Never let fixed-size boxes, absolutely positioned elements, floating controls (toolbars, badges, chips) or `position: sticky` layers sit on top of content. Reserve their space in the layout.
 - Give flex and grid children `min-width: 0` and a real wrapping strategy. Test with the longest realistic string, not the sample one.
 - Do not stack decoration (seasonal effects, ambient glow, particles) over readable content.
+- **Zoom and text size.** Check every screen at 200% browser zoom (a 1280 px window then behaves like 640 px) and with the OS or browser font size set larger. Nothing may overlap, clip, hide behind a sticky bar or force sideways scrolling, and every action stays reachable. Size text and spacing in `rem`, `em` and `ch`, never fixed `px` heights on boxes that hold text, so boxes grow with their content. Never block zoom (`user-scalable=no`, `maximum-scale=1`). Fixed-height rows, toolbars and badges are the usual failures: let them wrap or grow, and use the same container-query tiers as for small sizes.
 - Spare space must be distributed on purpose. A large empty hole inside a card, or a tiny element lost in a large panel, is also a layout bug: cap the size of sparse cards or balance their content.
 
 ### Hierarchy and structure patterns
@@ -348,6 +349,8 @@ Accessibility is a baseline requirement, built in from the start.
 - Announce changing status text with `role="status"` or `aria-live="polite"` (zoom level, progress, save state, toasts). Errors that block use `role="alert"`.
 - Mark purely decorative icons and skeletons `aria-hidden`; give icon-only buttons an accessible name.
 - Put one global `@media (prefers-reduced-motion: reduce)` rule in the stylesheet that disables transitions, animations and smooth scrolling.
+- **Motion budget.** Small state changes (hover, press, toggle, focus) take 100 to 200 ms. Menus, popovers, toasts and dialogs take 150 to 250 ms. Large panels and page transitions stay under 400 ms. Nothing decorative loops forever, and nothing delays an action: the control responds at once and the animation follows. Animate only `opacity` and `transform`, never `width`, `height`, `top`, `left`, `margin` or `padding`, so an animation never pushes neighbouring content. Exit animations are shorter than entrances.
+- **Loading must not move the layout (CLS).** Reserve the final space before content arrives: images and video get `width` and `height` or an `aspect-ratio`, skeletons match the size of the real content, and a spinner replaces a label inside a button of fixed width. Banners, toasts and late-loading elements overlay or use a reserved slot, never push the page down. Web fonts use `font-display: swap` with a size-matched fallback. A page's Cumulative Layout Shift stays at 0.1 or lower (report it on `/performance`).
 - Motion: keep transitions short and purposeful, and use motion only to communicate relationships and state changes. Avoid animations that delay actions or add movement to professional workflows. Never prioritize animation over performance. If an animation does not improve the experience, remove it.
 
 ## 12. Technical implementation
@@ -400,6 +403,8 @@ Before finishing any interface task, verify:
 - [ ] Relevant application states are handled, empty states are designed, and errors give an actionable recovery.
 - [ ] Destructive actions have appropriate safeguards.
 - [ ] Layouts handle resizing and long content. No text is cut off when the user needs it, and no outline, shadow, or numeral is clipped by its container.
+- [ ] At 200% zoom and with a larger font size nothing overlaps, clips or scrolls sideways.
+- [ ] Animations stay within the duration budget and animate only opacity and transform; loading content does not shift the layout.
 - [ ] No element overlaps another (toolbars, badges, chips, and decorations included). No card has a large empty hole or a tiny lost element.
 - [ ] I looked at the rendered screen at the real display size, and checked the whole screenshot the user sent.
 - [ ] Visual styling is consistent, built from shared tokens and components.

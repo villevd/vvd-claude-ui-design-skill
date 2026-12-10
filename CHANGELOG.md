@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- The design skill now requires checking 200% zoom and larger text sizes for overlap and clipping, and sets a motion budget: duration limits, animate only opacity and transform, and loading content must not shift the layout (CLS).
+  fr: Le skill de design exige maintenant de vérifier le zoom à 200 % et les tailles de texte plus grandes (chevauchements, texte coupé) et fixe un budget de mouvement : durées limitées, animer seulement l’opacité et la transformation, et le chargement ne doit pas décaler la mise en page (CLS).
 - The design skill now bans emojis as icons and uppercase micro-labels, and adds a keyboard walkthrough: tab through the whole page, check the order, trap focus in dialogs, restore focus on close, and add a skip link.
   fr: Le skill de design interdit maintenant les émojis comme icônes et les micro-étiquettes en majuscules, et ajoute un parcours au clavier : parcourir toute la page avec Tab, vérifier l’ordre, piéger le focus dans les boîtes de dialogue, le rétablir à la fermeture et ajouter un lien d’évitement.
 - Both skills now require three more standard pages for every web app: `/status` (is everything working now), `/health` (version, uptime, dependencies) and `/performance` (measured response times and Core Web Vitals).

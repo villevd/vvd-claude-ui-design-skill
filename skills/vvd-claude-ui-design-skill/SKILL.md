@@ -47,6 +47,7 @@ Check these before finishing any interface task. Each one is a frequent, visible
 - Avoid unnecessary configuration, confirmation dialogs and navigation. Do not require documentation to understand ordinary interactions.
 - Simplification must never cost essential functionality, accessibility, safety, or user control.
 - Consider the entire user journey, not just individual screens or components.
+- Group settings by purpose, and keep ordinary settings apart from advanced ones. Explain a setting that has consequences, and never put unrelated options in one panel.
 
 ## 2. Visual hierarchy
 
@@ -264,6 +265,7 @@ Clipped or colliding content is the most visible defect a user can see. Treat it
 - Give flex and grid children `min-width: 0` and a real wrapping strategy. Test with the longest realistic string, not the sample one.
 - Do not stack decoration (seasonal effects, ambient glow, particles) over readable content.
 - **Zoom and text size.** Check every screen at 200% browser zoom (a 1280 px window then behaves like 640 px) and with the OS or browser font size set larger. Nothing may overlap, clip, hide behind a sticky bar or force sideways scrolling, and every action stays reachable. Size text and spacing in `rem`, `em` and `ch`, never fixed `px` heights on boxes that hold text, so boxes grow with their content. Never block zoom (`user-scalable=no`, `maximum-scale=1`). Fixed-height rows, toolbars and badges are the usual failures: let them wrap or grow, and use the same container-query tiers as for small sizes.
+- Treat screen space as a limited resource: the largest area goes to the primary task, not to headers or configuration panels. Use columns when the content allows. The primary action never needs scrolling to reach: use a sticky or fixed action bar when it helps, and reserve its space so it covers nothing.
 - Spare space must be distributed on purpose. A large empty hole inside a card, or a tiny element lost in a large panel, is also a layout bug: cap the size of sparse cards or balance their content.
 
 ### Hierarchy and structure patterns
@@ -295,6 +297,8 @@ Every table, in every app, is a working tool, not a static grid. Build it once a
 - **Searchable.** A search box above the table filters rows as you type; `/` focuses it. It matches every visible field, not just the first column. Show the match count and a "Clear search" action in the empty result.
 - **Editable columns.** The user can show or hide columns, reorder them, resize them, and reset the view. The choice is remembered per table (and per user where accounts exist). Offer a compact and comfortable density toggle.
 - **Export.** "Export CSV" downloads exactly the rows shown, in the sort and filter order. Prefix cells starting with `=`, `+`, `-` or `@` so a spreadsheet does not run them.
+- **Selection and bulk actions.** Selection is obvious. Offer select-all and a partial state, show "3 selected", and keep the selection when the user filters or searches. Bulk actions appear in context, only when something is selected. A selected group looks different from individually selected items.
+- **Large lists.** Virtualize long tables and lists so they stay fast.
 - **Keyboard.** Arrow keys move between cells; headers are buttons with focus rings.
 - **Footer.** Totals only for numeric columns, counting only cells that have a value.
 - **Status.** Use a dot or icon plus a word, never color alone. A feature that is simply not installed or not configured is quiet grey, not red: red means something failed.
@@ -362,12 +366,19 @@ Accessibility is a baseline requirement, built in from the start.
 - Centralize styling and design tokens; build reusable, maintainable components.
 - Represent application states explicitly; avoid scattered conditional styling and duplicated state logic.
 - Keep long-running work off the UI thread when appropriate.
+- Performance is part of the design. Avoid needless re-renders, expensive work during render, redundant network requests and extra DOM depth. Never add architecture for a marginal visual gain. A slow interface is a bad interface, however good it looks.
 - Put every UI string in the i18n files so a missing key fails the build, and test that no text is hardcoded.
 - Never replace working functionality with mock implementations, and never hardcode demo data into production interfaces. Ship no placeholder data, no unfinished components, and no control whose action does not work yet.
 
 Do not merely restyle a fundamentally confusing interface. Rethink its structure, workflow, and information hierarchy when necessary.
 
 ## 13. Workflow for significant UI/UX tasks
+
+Analyze before redesigning. Never start by changing CSS or moving components. First answer: what is the app for, what is the user's most frequent task, what is the expected workflow, which elements matter most, which add cognitive load, which actions are hard to find, what is missing, which components take too much space, and which existing patterns to keep.
+
+Sort what you find into usability problems, visual inconsistencies, missing functionality, technical limits and personal taste. Do not redesign something because you prefer another look. Every change needs a reason, and it should pass this test: easier task (usability), easier to understand (clarity), less time or effort (efficiency), same as the rest of the app (consistency), more people can use it (accessibility), still fast (performance), still simple to build (maintainability).
+
+Rank changes by user impact: CRITICAL prevents errors, confusion or a broken workflow; HIGH clearly improves usability, clarity or speed; MEDIUM improves polish or consistency. Do not invent low-value changes to make the list longer.
 
 1. Understand the user's actual goal.
 2. Inspect the existing interface and implementation.
@@ -378,7 +389,7 @@ Do not merely restyle a fundamentally confusing interface. Rethink its structure
 7. Implement reusable components and consistent styling.
 8. Connect all interactions to real functionality.
 9. Open the rendered interface when possible, at the user's real display size.
-10. Test realistic user scenarios.
+10. Test realistic user scenarios, including the empty, populated, loading and error states and a narrow screen.
 11. Fix usability, visual, accessibility, and functional issues.
 12. Verify existing functionality remains intact.
 
@@ -391,6 +402,19 @@ When the user sends a screenshot, every visible defect in it is in scope, not on
 A report about one screen is a report about all screens. When the user reports a defect, name its class (cut-off text, missing icon, jargon error, dead control, lost setting), search the whole app for every instance, and fix it in the shared component so it cannot come back. Add a test for anything that regressed before. Walk every flow as a first-time user, in light and dark, on desktop and phone, clicking every control and triggering every error and empty state. List each violation as screen, rule, what you saw. If you would hesitate to say "this looks good", it is a violation. Report what you fixed and what is still broken, and never claim a fix you did not see working.
 
 Judge flows, not just stills: minimize clicks, keep context during navigation, make important actions reversible, use sensible defaults, remember preferences, and never leave a control that looks functional but does nothing.
+
+### Briefing another agent
+
+When you direct other agents to build or fix a UI, write a brief another agent can execute without guessing. Never "make it cleaner", "more modern" or "use better spacing". Give:
+
+1. **Diagnosis.** What is wrong and why it hurts the user.
+2. **Direction.** The intended structure, hierarchy and interaction.
+3. **Changes, ranked** CRITICAL, HIGH, MEDIUM, each with its reason and expected effect.
+4. **Instructions.** What to change and how it should behave. Leave the technical method open when several are valid.
+5. **Constraints.** What must stay unchanged, what must not be added, and technical limits. Keep existing functionality unless told otherwise, and invent no feature to look sophisticated.
+6. **Acceptance criteria.** Checks anyone can verify: states shown, widths tested, keyboard path, no overlap, no regression.
+
+The implementing agent inspects the rendered result, compares it with the brief and fixes the gaps before reporting done.
 
 ## 14. UX quality checklist
 
@@ -423,7 +447,8 @@ Before finishing any interface task, verify:
 - [ ] Light and dark are both finished, and previews match the real output.
 - [ ] Accessibility requirements are respected, and interactive elements give appropriate feedback.
 - [ ] All controls perform their intended actions, and existing functionality and data integrity are preserved.
-- [ ] The interface remains responsive.
+- [ ] The interface remains responsive: long lists are virtualized, with no needless re-renders or repeated requests.
+- [ ] Each change has a stated reason and a priority, and no change is made only for taste.
 
 ## 15. Design autonomy
 

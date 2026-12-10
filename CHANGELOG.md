@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- `ui-critique-loop` now shows its progress: one line per step (screenshot, critique, art direction, mockup), such as `[1/3] Running critique...`, instead of a long silent wait.
+  fr: `ui-critique-loop` affiche maintenant sa progression : une ligne par étape (capture, critique, direction artistique, maquette), comme `[1/3] Running critique...`, au lieu d’une longue attente silencieuse.
 - The mockup mode of `ui-critique-loop` now works like ChatGPT does by itself: one text call describes the finished picture with every label and value copied from the screenshot, then the image model redraws it with the screenshot as reference. Cheaper and truer to the real text. The old critique-first flow is still there with `--mode analyzed`.
   fr: Le mode maquette de `ui-critique-loop` fonctionne maintenant comme ChatGPT le fait de lui-même : un appel texte décrit l'image finale en copiant chaque libellé et chaque valeur de la capture, puis le modèle d'image la redessine avec la capture comme référence. Moins cher et plus fidèle au texte réel. L'ancien mode avec critique d'abord reste disponible avec `--mode analyzed`.
 - New script `check-image-models.mjs` finds which OpenAI image model your key can really use, with a free catalog check and a `--verify` step that confirms with one cheap real call.

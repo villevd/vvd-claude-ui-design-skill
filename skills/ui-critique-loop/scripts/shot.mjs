@@ -105,7 +105,9 @@ mkdirSync(dirname(resolve(prefix)), { recursive: true });
 const { send, close } = await launch();
 try {
   await send('Page.enable');
-  for (const size of sizes) {
+  for (const [i, size] of sizes.entries()) {
+    // stderr, so stdout stays a clean list of paths or regions.
+    console.error(`[${i + 1}/${sizes.length}] ${args.list ? 'Listing regions' : 'Capturing screenshot'} at ${size}...`);
     const [w, h] = size.split('x').map(Number);
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
     await send('Page.navigate', { url: args.url });

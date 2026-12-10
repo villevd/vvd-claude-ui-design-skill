@@ -12,7 +12,7 @@
 // Both model ids are required (no defaults: they cost money). Files next to --out: <out>.critique.txt, <out>.director.txt.
 // Uses ask.mjs and imagine.mjs from this folder; the key stays in Autobots. 2 text calls + 1 image call per run.
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, writeSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,6 +41,12 @@ const note = (r) => { const line = r.stderr.trim().split('\n').find((l) => l.sta
 
 const mode = args.mode && args.mode !== true ? String(args.mode) : 'direct';
 if (!['direct', 'analyzed'].includes(mode)) die('--mode is direct or analyzed');
+// Progress goes to stderr (stdout stays the output path). writeSync, because spawnSync blocks the event loop
+// and console.error is asynchronous on Windows: the line could show only after the step it announces.
+const total = mode === 'direct' ? 2 : 3;
+let stage = 0;
+const progress = (msg) => writeSync(2, `[${++stage}/${total}] ${msg}...
+`);
 let director;
 if (mode === 'direct') {
   // Same shape as what ChatGPT does by itself: one concrete description of the TARGET picture, with the exact
@@ -53,6 +59,7 @@ if (mode === 'direct') {
     'Make it much easier to read from a distance: bigger text and numbers, clear hierarchy, generous spacing, nothing cropped or truncated. No people. Plain text, under 400 words, no preamble.',
     args.focus && args.focus !== true ? `User goal: ${args.focus}` : '',
   ].join('\n'));
+  progress('Writing art direction');
   director = run('ask.mjs', ['--model', args['text-model'], '--image', args.image, '--prompt-file', pd, ...(args['context-file'] ? ['--context-file', args['context-file']] : [])]);
   note(director);
   writeFileSync(`${out}.director.txt`, director.stdout);
@@ -64,6 +71,7 @@ if (mode === 'direct') {
     'Say what the main problem is, then the structural changes in order of importance: scale of text and numbers, hierarchy, grouping, spacing, what to remove or de-emphasise.',
     'Keep every feature and panel and every string. No praise, no filler.',
   ].join('\n'));
+  progress('Running critique');
   const critique = run('ask.mjs', ['--model', args['text-model'], '--image', args.image, '--prompt-file', p1, ...(args['context-file'] ? ['--context-file', args['context-file']] : [])]);
   note(critique);
   writeFileSync(`${out}.critique.txt`, critique.stdout);
@@ -77,6 +85,7 @@ if (mode === 'direct') {
     'Write it as an art director: the goal, a type scale (what is largest, what is the smallest allowed), spacing rules, grouping, what stays identical (every panel, every French string, the theme), and what to avoid (cropped or truncated text, tiny metadata, decorative noise).',
     'Plain text, under 350 words, no praise.',
   ].join('\n'));
+  progress('Writing art direction');
   director = run('ask.mjs', ['--model', args['text-model'], '--prompt-file', p2]);
   note(director);
   writeFileSync(`${out}.director.txt`, director.stdout);
@@ -86,6 +95,7 @@ if (mode === 'direct') {
 const focus = args.focus && args.focus !== true ? args.focus : 'Completely redesign the scale of things to make them perfectly human readable. No bullshit, very clean.';
 const p3 = `${out}.p3.txt`;
 writeFileSync(p3, `${director.stdout}\n\nInstruction: ${focus}\nRedraw the attached screenshot as a single finished UI mockup.`);
+progress('Rendering mockup');
 const image = run('imagine.mjs', ['--model', args['image-model'], '--image', args.image, '--prompt-file', p3, '--out', out, ...(args.size ? ['--size', args.size] : []), ...(args.quality ? ['--quality', args.quality] : [])]);
 note(image);
 

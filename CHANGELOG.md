@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- `ui-critique-loop` can now ask GPT to draw a redesigned mockup of the screen as an image (new script `imagine.mjs`), shown next to the real screenshot so you can compare and keep the good ideas. It only runs when you ask for it and name an image model.
+  fr: `ui-critique-loop` peut maintenant demander à GPT de dessiner une maquette redessinée de l'écran sous forme d'image (nouveau script `imagine.mjs`), affichée à côté de la vraie capture pour comparer et garder les bonnes idées. Elle ne se lance que sur demande, avec un modèle d'image que tu nommes.
 - `ui-critique-loop` now pauses before editing any code: it shows Before and Suggested images with the plan (apply, adapt, skip) and waits for the user's yes. Batch runs stop at that point and hand the images to the parent.
   fr: `ui-critique-loop` fait maintenant une pause avant de modifier du code : il montre les images Avant et SuggÃ©rÃ© avec le plan (appliquer, adapter, ignorer) et attend le oui de l'utilisateur. Les exÃ©cutions en lot s'arrÃªtent lÃ  et remettent les images Ã  l'agent parent.
 - `ui-critique-loop` now critiques how the screen works and reads, not only how it looks: a USE checklist (human wording like `Urgence Ã©levÃ©e`, relative times like `Il y a 5 minutes`, labels that match their content, addresses shown on demand, derived facts like `(dans 10 jours)`) and a triage rule that leaves behaviour changes to the user.

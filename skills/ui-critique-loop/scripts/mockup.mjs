@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// One command for the "ask GPT, then have it draw the redesign" workflow, no copy-paste between steps:
+//   1. critique: the screenshot goes to a text model: "how to make this UI better" (text)
+//   2. director: that critique becomes an art-direction prompt for an image model (text)
+//   3. mockup:   screenshot + director prompt + the short instruction go to an image model (PNG)
+//
+//   node mockup.mjs --text-model gpt-6.2-sol --image-model <image id> --image tmp/before-1280x720.png \
+//        --out tmp/mockup-1280x720.png [--context-file tmp/ctx.txt] [--focus "..."] [--size 1536x1024] [--quality medium]
+//
+// Both model ids are required (no defaults: they cost money). Files next to --out: <out>.critique.txt, <out>.director.txt.
+// Uses ask.mjs and imagine.mjs from this folder; the key stays in Autobots. 2 text calls + 1 image call per run.
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const args = {};
+const argv = process.argv.slice(2);
+for (let i = 0; i < argv.length; i++) {
+  if (!argv[i].startsWith('--')) continue;
+  const next = argv[i + 1];
+  if (next === undefined || next.startsWith('--')) args[argv[i].slice(2)] = true;
+  else { args[argv[i].slice(2)] = next; i++; }
+}
+const die = (msg) => { console.error(`FAIL ${msg}`); process.exit(1); };
+for (const k of ['text-model', 'image-model', 'image', 'out']) if (!args[k] || args[k] === true) die(`--${k} is required`);
+
+const here = dirname(fileURLToPath(import.meta.url));
+const out = String(args.out);
+mkdirSync(dirname(out), { recursive: true });
+const run = (script, list) => {
+  const r = spawnSync(process.execPath, [join(here, script), ...list], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.stdout === '' && r.status !== 0) die(`${script}: ${r.stderr.trim().split('\n')[0]}`);
+  if (/^FAIL /m.test(r.stderr)) die(`${script}: ${r.stderr.match(/^FAIL .*/m)[0].slice(5)}`);
+  return r;
+};
+const usage = [];
+const note = (r) => { const line = r.stderr.trim().split('\n').find((l) => l.startsWith('{')); if (line) usage.push(line); };
+
+// 1. The critique, in the user's own words for the task.
+const p1 = `${out}.p1.txt`;
+writeFileSync(p1, [
+  'How to make this UI better? It is a dashboard shown on a wall display and read from 3 meters.',
+  'Say what the main problem is, then the structural changes in order of importance: scale of text and numbers, hierarchy, grouping, spacing, what to remove or de-emphasise.',
+  'Keep every feature and panel and every string. No praise, no filler.',
+].join('\n'));
+const critique = run('ask.mjs', ['--model', args['text-model'], '--image', args.image, '--prompt-file', p1, ...(args['context-file'] ? ['--context-file', args['context-file']] : [])]);
+note(critique);
+writeFileSync(`${out}.critique.txt`, critique.stdout);
+
+// 2. The critique becomes the art direction for the image model.
+const p2 = `${out}.p2.txt`;
+writeFileSync(p2, [
+  critique.stdout,
+  '',
+  'Turn this critique into a prompt for an AI image model that will redraw the screenshot as a redesigned mockup.',
+  'Write it as an art director: the goal, a type scale (what is largest, what is the smallest allowed), spacing rules, grouping, what stays identical (every panel, every French string, the theme), and what to avoid (cropped or truncated text, tiny metadata, decorative noise).',
+  'Plain text, under 350 words, no praise.',
+].join('\n'));
+const director = run('ask.mjs', ['--model', args['text-model'], '--prompt-file', p2]);
+note(director);
+writeFileSync(`${out}.director.txt`, director.stdout);
+
+// 3. The mockup: director prompt plus the short human instruction.
+const focus = args.focus && args.focus !== true ? args.focus : 'Completely redesign the scale of things to make them perfectly human readable. No bullshit, very clean.';
+const p3 = `${out}.p3.txt`;
+writeFileSync(p3, `${director.stdout}\n\nInstruction: ${focus}\nRedraw the attached screenshot as a single finished UI mockup.`);
+const image = run('imagine.mjs', ['--model', args['image-model'], '--image', args.image, '--prompt-file', p3, '--out', out, ...(args.size ? ['--size', args.size] : []), ...(args.quality ? ['--quality', args.quality] : [])]);
+note(image);
+
+console.log(out);
+for (const l of usage) console.error(l);

@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-10
+- New skill `prepare-open-source`: audits a project for secrets, personal data and private hostnames, moves private values into secrets, adds the license, sorts the folder and builds a fresh public history without ever pushing for you.
+  fr: Nouveau skill `prepare-open-source` : audite un projet (secrets, données personnelles, noms d’hôtes privés), déplace les valeurs privées dans des secrets, ajoute la licence, range le dossier et construit un nouvel historique public sans jamais pousser à votre place.
 
 ## 2026-12-09
 - Both skills now standardize page titles as "App name · Page" with a middle dot, in the page's language (for example "Management · Brand", "Autobots · Marque").

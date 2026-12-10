@@ -60,3 +60,11 @@ Claude présente d'abord un tableau (réussi, échec, sans objet), puis corrige 
 /vvd:ensure-high-quality
 ```
 Phrases qui le déclenchent : « Assure la qualité de ce projet », « Fais une passe qualité », « Prépare ce nouveau projet ».
+
+## Troisième skill : prepare-open-source
+Prépare un projet privé à la publication : analyse les fichiers et l'historique git (secrets, données personnelles, noms d'hôtes privés), déplace les valeurs privées dans des secrets ignorés par git, retire du suivi les fichiers d'agents internes, les bases de données locales et les exports, ajoute la licence, range le dossier, rédige de vrais README bilingues et construit un nouvel historique d'un seul commit sur une nouvelle branche, après une sauvegarde. Il ne publie jamais et ne force jamais un push : le propriétaire reçoit la commande exacte à exécuter.
+
+```
+/vvd:prepare-open-source
+```
+Phrases qui le déclenchent : « Prépare l'ouverture du code », « Rends ce dépôt public », « Est-ce sécuritaire de publier? ».

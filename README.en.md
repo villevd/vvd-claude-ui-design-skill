@@ -60,3 +60,11 @@ Claude first reports a table (pass, fail, n/a), then fixes the failures in prior
 /vvd:ensure-high-quality
 ```
 Phrases that trigger it: "Ensure high quality", "Do a quality pass", "Set up this new project".
+
+## Third skill: prepare-open-source
+Prepares a private project for publication: scans the files and the git history for secrets, personal data and private hostnames, moves private values into git-ignored secrets, untracks internal agent files, local databases and exports, adds the license, sorts the folder, writes a real README pair, and builds a fresh single-commit history on a new branch with a backup first. It never publishes or force-pushes: the owner gets the exact command to run.
+
+```
+/vvd:prepare-open-source
+```
+Phrases that trigger it: "Prepare open source", "Make this repo public", "Is this safe to publish?".

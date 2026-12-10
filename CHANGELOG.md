@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- New script `check-image-models.mjs` finds which OpenAI image model your key can really use, with a free catalog check and a `--verify` step that confirms with one cheap real call.
+  fr: Nouveau script `check-image-models.mjs` : il trouve quel modèle d'image OpenAI ta clé peut vraiment utiliser, avec une vérification gratuite du catalogue et une étape `--verify` qui confirme par un seul appel réel peu coûteux.
 - `ui-critique-loop` can now focus on parts of a huge page: `shot.mjs --list` shows the page's regions, `--selector` screenshots one area, `--full` captures the whole scroll height. The critique and the fixes then run per region, and nothing outside the chosen areas gets restyled.
   fr: `ui-critique-loop` peut maintenant se concentrer sur des parties d'une très grande page : `shot.mjs --list` montre les régions de la page, `--selector` capture une zone, `--full` capture toute la hauteur. La critique et les correctifs se font alors par région, sans toucher au reste.
 - The mockup mode of `ui-critique-loop` is now one command, `mockup.mjs`: it asks GPT how to improve the screen, turns the answer into an art-director prompt, then sends the screenshot and a short instruction to an image model and saves the mockup. No copy-paste between steps.

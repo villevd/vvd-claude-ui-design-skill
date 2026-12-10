@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-10
+- The design skill is shorter and easier to scan: a checklist of the most common mistakes at the top, related rules grouped together, and duplicate rules merged. The project is now released under the MIT license.
+  fr: Le skill de design est plus court et plus facile à parcourir : une liste des erreurs les plus fréquentes en tête, des règles liées regroupées et les doublons fusionnés. Le projet est maintenant publié sous la licence MIT.
 - The design skill now covers patterns learned from the Autobots app: undo notices instead of confirmations, a vetoed section with Restore, one shared dialog pattern, progress estimates from history, bulk operations with one row per item, AI-written text marked as such, color themes as token sets, translation keys and `data-notr`, and a "More" sheet on phones.
   fr: Le skill de design couvre maintenant des motifs tirés de l’app Autobots : avis d’annulation au lieu de confirmations, section des éléments rejetés avec « Restaurer », boîte de dialogue commune, estimations de progression tirées de l’historique, opérations groupées avec une ligne par élément, texte écrit par l’IA marqué comme tel, thèmes de couleurs en jetons, clés de traduction et `data-notr`, et une feuille « Plus » sur téléphone.
 - The design skill now covers patterns learned from the Cards app: actionable errors with Copy error and recent actions, less text, spinner on the button only, resizable remembered panels, command palette, phone and safe-area rules, storage quota handling, accessibility announcements, and auditing by defect class.

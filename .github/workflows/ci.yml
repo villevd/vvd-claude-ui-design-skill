@@ -8,4 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The version-bump check compares against origin/main, so it needs full history.
+          fetch-depth: 0
       - run: node scripts/check.mjs

@@ -60,3 +60,7 @@ Claude first reports a table (pass, fail, n/a), then fixes the failures in prior
 /vvd:ensure-high-quality
 ```
 Phrases that trigger it: "Ensure high quality", "Do a quality pass", "Set up this new project".
+
+## License
+
+This project is released under the MIT License. See [LICENSE](LICENSE).

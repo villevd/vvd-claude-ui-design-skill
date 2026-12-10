@@ -60,3 +60,7 @@ Claude présente d'abord un tableau (réussi, échec, sans objet), puis corrige 
 /vvd:ensure-high-quality
 ```
 Phrases qui le déclenchent : « Assure la qualité de ce projet », « Fais une passe qualité », « Prépare ce nouveau projet ».
+
+## Licence
+
+Ce projet est publié sous la licence MIT. Voir le fichier [LICENSE](LICENSE).

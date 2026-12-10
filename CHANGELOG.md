@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+- The design skill is shorter and easier to scan: a checklist of the most common mistakes at the top, related rules grouped together, and duplicate rules merged. The project is now released under the MIT licence.
+  fr: Le skill de design est plus court et plus facile à parcourir : une liste des erreurs les plus fréquentes en tête, des règles liées regroupées et les doublons fusionnés. Le projet est maintenant publié sous la licence MIT.
+
 ## 2026-12-09
 - Both skills now standardize page titles as "App name · Page" with a middle dot, in the page's language (for example "Management · Brand", "Autobots · Marque").
   fr: Les deux skills standardisent les titres de page sous la forme « Nom de l’app · Page » avec un point médian, dans la langue de la page (par exemple « Management · Brand », « Autobots · Marque »).

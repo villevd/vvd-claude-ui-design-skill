@@ -69,6 +69,14 @@ Prepares a private project for publication: scans the files and the git history 
 ```
 Phrases that trigger it: "Prepare open source", "Make this repo public", "Is this safe to publish?".
 
+## Fourth skill: setup-multi-agent
+Sets up a repo so many agents (Claude, Codex, Cursor) and the owner can work at the same time without losing anything: everything lands on `main` in small commits, every agent pulls often, merge conflicts are resolved file by file on their merits, parallel work uses git worktrees, append-only files never conflict, and a `sync` script does fetch, merge, checks and push. No destructive command, ever.
+
+```
+/vvd:setup-multi-agent
+```
+Phrases that trigger it: "Set up the repo for many agents", "Agents keep conflicting", "Push to main and pull often".
+
 ## License
 
 This project is released under the MIT License. See [LICENSE](LICENSE).

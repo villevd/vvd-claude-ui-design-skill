@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- New skill `setup-multi-agent`: sets up a repo so many agents can work at once. Small commits straight to `main`, pull often, conflicts resolved file by file on their merits, git worktrees for parallel work, append-only files that never conflict, and a sync script that fetches, merges, checks and pushes.
+  fr: Nouveau skill `setup-multi-agent` : prépare un dépôt pour que plusieurs agents travaillent en même temps. Petits commits directement sur `main`, tirer souvent, conflits résolus fichier par fichier selon leur sens, worktrees git pour le travail parallèle, fichiers à ajout seulement sans conflit, et un script de synchronisation qui récupère, fusionne, vérifie et pousse.
 - The design skill now requires checking 200% zoom and larger text sizes for overlap and clipping, and sets a motion budget: duration limits, animate only opacity and transform, and loading content must not shift the layout (CLS).
   fr: Le skill de design exige maintenant de vérifier le zoom à 200 % et les tailles de texte plus grandes (chevauchements, texte coupé) et fixe un budget de mouvement : durées limitées, animer seulement l’opacité et la transformation, et le chargement ne doit pas décaler la mise en page (CLS).
 - The design skill now bans emojis as icons and uppercase micro-labels, and adds a keyboard walkthrough: tab through the whole page, check the order, trap focus in dialogs, restore focus on close, and add a skip link.

@@ -69,6 +69,14 @@ Prépare un projet privé à la publication : analyse les fichiers et l'historiq
 ```
 Phrases qui le déclenchent : « Prépare l'ouverture du code », « Rends ce dépôt public », « Est-ce sécuritaire de publier? ».
 
+## Quatrième skill : setup-multi-agent
+Prépare un dépôt pour que plusieurs agents (Claude, Codex, Cursor) et le propriétaire travaillent en même temps sans rien perdre : tout atterrit sur `main` en petits commits, chaque agent tire souvent, les conflits de fusion sont résolus fichier par fichier selon leur sens, le travail parallèle passe par des worktrees git, les fichiers à ajout seulement ne créent jamais de conflit, et un script `sync` fait fetch, fusion, vérifications et push. Aucune commande destructrice, jamais.
+
+```
+/vvd:setup-multi-agent
+```
+Phrases qui le déclenchent : « Prépare le dépôt pour plusieurs agents », « Les agents se marchent dessus », « Pousse sur main et tire souvent ».
+
 ## Licence
 
 Ce projet est publié sous la licence MIT. Voir le fichier [LICENSE](LICENSE).

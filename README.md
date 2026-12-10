@@ -77,6 +77,14 @@ Prépare un dépôt pour que plusieurs agents (Claude, Codex, Cursor) et le prop
 ```
 Phrases qui le déclenchent : « Prépare le dépôt pour plusieurs agents », « Les agents se marchent dessus », « Pousse sur main et tire souvent ».
 
+## Cinquième skill : ui-critique-loop
+Prend une capture de votre app en marche et l'envoie à un modèle OpenAI par votre passerelle Autobots locale (la clé ne quitte jamais Autobots). La première passe demande quoi corriger, la deuxième transforme la réponse en prompt pour une IA qui implémente, puis Claude applique les corrections, revérifie la capture et rapporte le coût. Le modèle est toujours nommé explicitement, et le skill refuse toute réponse d'un autre fournisseur.
+
+```
+/vvd:ui-critique-loop
+```
+Phrases qui le déclenchent : « Critique mon interface avec ChatGPT », « Fais une capture de l'app et améliore-la », « Donne-moi un deuxième avis sur ce design ».
+
 ## Pourquoi une vision commune
 
 Un agent repart d'une page blanche à chaque session : la qualité de son travail dépend de ce que vous avez pensé à lui dire. Écrire vos standards une seule fois, là où chaque session les lit (`AGENTS.md`, ces skills), rend votre jugement transférable : un agent l'applique même quand vous ne regardez pas. Gardez des règles permanentes courtes et séparées de l'historique, nommez les erreurs déjà payées, et faites monter une leçon d'une ligne de mémoire à une règle, puis à un script, à mesure qu'elle se répète. Chaque projet part alors de votre standard plutôt que de zéro.

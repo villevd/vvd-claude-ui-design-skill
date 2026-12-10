@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- New skill `ui-critique-loop`: screenshots the running app, asks an OpenAI model (through your local Autobots gateway) what to fix, asks it to turn that into a brief for an implementing AI, applies the fixes, re-checks and reports the cost.
+  fr: Nouveau skill `ui-critique-loop` : capture l'app en marche, demande à un modèle OpenAI (par votre passerelle Autobots locale) quoi corriger, lui fait écrire un brief pour une IA qui implémente, applique les corrections, revérifie et rapporte le coût.
 - The design skill now bans native browser popups (`alert`, `confirm`, `prompt`) and limits dialogs to irreversible actions: everything else becomes an Undo notice, an inline message or a review step in the app.
   fr: Le skill de design interdit maintenant les fenêtres natives du navigateur (`alert`, `confirm`, `prompt`) et limite les boîtes de dialogue aux actions irréversibles : le reste devient une notification avec Annuler, un message en ligne ou une étape de révision dans l’app.
 - The design skill now analyzes before redesigning (usability problems versus taste, a reason and a CRITICAL, HIGH or MEDIUM priority for each change), has a template for briefing other agents, and adds rules for selection and bulk actions, large lists, screen space, grouped settings and performance.

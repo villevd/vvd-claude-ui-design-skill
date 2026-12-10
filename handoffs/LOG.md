@@ -7,3 +7,4 @@ Fixes too small for a handoff file. One line each, newest at the bottom: `YYYY-M
 2026-12-10 14:45 claude: quality skill adds already-running launcher prompt (ensure-high-quality/SKILL.md, plugin.json, CHANGELOG.md)
 2026-12-10 15:45 claude: ui-critique-loop image mockup mode (scripts/imagine.mjs, SKILL.md step 5b, CHANGELOG.md)
 2026-12-10 16:05 claude: ui-critique-loop one-command mockup flow (scripts/mockup.mjs, SKILL.md 5b, CHANGELOG.md)
+2026-12-10 16:30 claude: ui-critique-loop region focus (shot.mjs --list/--selector/--full, SKILL.md 3b, plugin 1.17.0, CHANGELOG.md)

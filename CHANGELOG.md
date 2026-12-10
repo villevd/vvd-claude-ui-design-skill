@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- `ui-critique-loop` now documents the one-time Autobots OpenAI setup (including the temperature fix GPT-6 models need) and a reliable way to take the screenshot.
+  fr: `ui-critique-loop` documente maintenant la configuration unique d'OpenAI dans Autobots (dont le réglage de température requis par les modèles GPT-6) et une façon fiable de prendre la capture.
 - New skill `ui-critique-loop`: screenshots the running app, asks an OpenAI model (through your local Autobots gateway) what to fix, asks it to turn that into a brief for an implementing AI, applies the fixes, re-checks and reports the cost.
   fr: Nouveau skill `ui-critique-loop` : capture l'app en marche, demande à un modèle OpenAI (par votre passerelle Autobots locale) quoi corriger, lui fait écrire un brief pour une IA qui implémente, applique les corrections, revérifie et rapporte le coût.
 - The design skill now bans native browser popups (`alert`, `confirm`, `prompt`) and limits dialogs to irreversible actions: everything else becomes an Undo notice, an inline message or a review step in the app.

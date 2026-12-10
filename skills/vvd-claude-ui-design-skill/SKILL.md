@@ -35,6 +35,7 @@ Check these before finishing any interface task. Each one is a frequent, visible
 - A table without icons, sorting, search or remembered columns.
 - A dialog, tab, filter or sort that does not change the URL.
 - A control that does nothing yet.
+- A native browser popup (`alert`, `confirm`, `prompt`, "127.0.0.1 says"), or a popup where an inline control or an Undo would do.
 - A change reported as fixed after editing CSS, without looking at the rendered screen.
 
 ## 1. User-centered design and simplicity
@@ -235,6 +236,16 @@ Reversible actions happen at once and show a notice with an Undo button. Ask for
 - Hide a rejected item instead of deleting it. Put it in a collapsed "Vetoed" section with a Restore button, and state what the veto does: "Never queued, never proposed again".
 - Reordering, renaming and toggling never need a dialog. A reset that loses user work gets one, with a note on what stays.
 
+### No native browser popups
+
+Never call `alert()`, `confirm()` or `prompt()`, and never rely on `beforeunload` prompts for routine use. They show the host name ("127.0.0.1:8790 says"), cannot be styled, translated or themed, block the page, and look broken. Use the shared in-app dialog, notice or inline field instead. Search the code for these calls and replace every one.
+
+Use a dialog only when it is truly needed: an irreversible action, or a choice the app cannot make for the user. Everything else is part of the app itself:
+- Reversible action: do it and show an Undo notice.
+- Result or failure: a notice, or a message on the row or field concerned.
+- Missing input: an inline field in place, not a prompt.
+- Publishing or sending many items: show the count and what will change in the screen (a review step or a summary bar with one named button such as "Publish 62 corrections"), not a "Are you sure?" popup.
+
 ### Dialogs
 
 A dialog asks one question, in plain words, and every dialog is built by one shared helper, never per screen.
@@ -426,6 +437,7 @@ Before finishing any interface task, verify:
 - [ ] Labels are clear, natural, and consistent. No ALL CAPS anywhere, and no `text-transform: uppercase`.
 - [ ] Relevant application states are handled, empty states are designed, and errors give an actionable recovery.
 - [ ] Destructive actions have appropriate safeguards.
+- [ ] No `alert`, `confirm` or `prompt` call remains, and dialogs appear only where an action is irreversible or the app cannot decide.
 - [ ] Layouts handle resizing and long content. No text is cut off when the user needs it, and no outline, shadow, or numeral is clipped by its container.
 - [ ] At 200% zoom and with a larger font size nothing overlaps, clips or scrolls sideways.
 - [ ] Animations stay within the duration budget and animate only opacity and transform; loading content does not shift the layout.

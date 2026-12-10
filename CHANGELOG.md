@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- The design skill now bans native browser popups (`alert`, `confirm`, `prompt`) and limits dialogs to irreversible actions: everything else becomes an Undo notice, an inline message or a review step in the app.
+  fr: Le skill de design interdit maintenant les fenêtres natives du navigateur (`alert`, `confirm`, `prompt`) et limite les boîtes de dialogue aux actions irréversibles : le reste devient une notification avec Annuler, un message en ligne ou une étape de révision dans l’app.
 - The design skill now analyzes before redesigning (usability problems versus taste, a reason and a CRITICAL, HIGH or MEDIUM priority for each change), has a template for briefing other agents, and adds rules for selection and bulk actions, large lists, screen space, grouped settings and performance.
   fr: Le skill de design analyse maintenant avant de refaire (vrais problèmes d’usage plutôt que goûts, une raison et une priorité CRITICAL, HIGH ou MEDIUM pour chaque changement), propose un gabarit pour diriger d’autres agents, et ajoute des règles sur la sélection et les actions groupées, les longues listes, l’espace d’écran, les réglages regroupés et la performance.
 - The quality skill now checks for a shared vision: `AGENTS.md` holds short standing rules only, history lives in `handoffs/`, universal rules live in the shared block, and lessons climb from a memory line to a rule to a script. Both READMEs explain why.

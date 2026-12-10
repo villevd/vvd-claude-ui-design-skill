@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- The quality skill now checks for a shared vision: `AGENTS.md` holds short standing rules only, history lives in `handoffs/`, universal rules live in the shared block, and lessons climb from a memory line to a rule to a script. Both READMEs explain why.
+  fr: Le skill de qualité vérifie maintenant la vision commune : `AGENTS.md` ne contient que de courtes règles permanentes, l'historique reste dans `handoffs/`, les règles universelles vivent dans le bloc partagé, et les leçons montent d'une ligne de mémoire à une règle, puis à un script. Les deux README expliquent pourquoi.
 - New skill `setup-multi-agent`: sets up a repo so many agents can work at once. Small commits straight to `main`, pull often, conflicts resolved file by file on their merits, git worktrees for parallel work, append-only files that never conflict, and a sync script that fetches, merges, checks and pushes.
   fr: Nouveau skill `setup-multi-agent` : prépare un dépôt pour que plusieurs agents travaillent en même temps. Petits commits directement sur `main`, tirer souvent, conflits résolus fichier par fichier selon leur sens, worktrees git pour le travail parallèle, fichiers à ajout seulement sans conflit, et un script de synchronisation qui récupère, fusionne, vérifie et pousse.
 - The design skill now requires checking 200% zoom and larger text sizes for overlap and clipping, and sets a motion budget: duration limits, animate only opacity and transform, and loading content must not shift the layout (CLS).

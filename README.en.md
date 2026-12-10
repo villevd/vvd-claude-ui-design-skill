@@ -77,6 +77,10 @@ Sets up a repo so many agents (Claude, Codex, Cursor) and the owner can work at 
 ```
 Phrases that trigger it: "Set up the repo for many agents", "Agents keep conflicting", "Push to main and pull often".
 
+## Why a shared vision
+
+An agent starts every session from a blank page, so the quality of its work depends on what you remembered to tell it. Writing your standards down once, where every session reads them (`AGENTS.md`, these skills), turns one person's taste into something an agent can apply while you are not watching. Keep standing rules short and separate from history, name the mistakes you have already paid for, and move a lesson from a memory line to a rule to a script as it repeats. Every project then starts from your standard instead of from zero.
+
 ## License
 
 This project is released under the MIT License. See [LICENSE](LICENSE).

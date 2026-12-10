@@ -77,6 +77,10 @@ Prépare un dépôt pour que plusieurs agents (Claude, Codex, Cursor) et le prop
 ```
 Phrases qui le déclenchent : « Prépare le dépôt pour plusieurs agents », « Les agents se marchent dessus », « Pousse sur main et tire souvent ».
 
+## Pourquoi une vision commune
+
+Un agent repart d'une page blanche à chaque session : la qualité de son travail dépend de ce que vous avez pensé à lui dire. Écrire vos standards une seule fois, là où chaque session les lit (`AGENTS.md`, ces skills), rend votre jugement transférable : un agent l'applique même quand vous ne regardez pas. Gardez des règles permanentes courtes et séparées de l'historique, nommez les erreurs déjà payées, et faites monter une leçon d'une ligne de mémoire à une règle, puis à un script, à mesure qu'elle se répète. Chaque projet part alors de votre standard plutôt que de zéro.
+
 ## Licence
 
 Ce projet est publié sous la licence MIT. Voir le fichier [LICENSE](LICENSE).

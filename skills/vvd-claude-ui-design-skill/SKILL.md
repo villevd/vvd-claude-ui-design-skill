@@ -100,6 +100,15 @@ Write interface text for humans, not developers.
 
 Messages should say what happened, why it matters, and what the user can do next.
 
+Less text is the default. Audit every screen for these:
+
+- Delete subtitles, reassurances ("Your key stays on this computer"), implementation notes and status prose that gives the user nothing to do.
+- Prefer an icon or a drawing to a sentence. Sizes, margins, page fit and equipment are shown, not described.
+- Labels say what the control does now ("Edit"), never its history or implementation ("Moved from the header"). If a hint would be useless, omit it.
+- Use human formats: relative times ("3 hours ago"), versions as "v1.446", measurements in the user's unit (cm or inches), limits in the unit people think in (stapler capacity in pages, not millimetres).
+- A picker shows what it picks: fonts in their own face, colors as swatches, icons beside values. Long lists are searchable.
+- Offer a unit toggle (mm, cm, in) on numeric fields. Store one native unit and convert only for display and typing, so switching never changes saved data.
+
 ## 6. Visual design system
 
 Create and maintain a consistent design system suited to the product's purpose, platform, and audience. Centralize colors, typography, spacing, corner radii, borders, shadows, icon sizes, component dimensions, animation durations, and interaction states.
@@ -171,6 +180,17 @@ When an error occurs:
 
 Never claim data is safe, saved, backed up, or recovered unless the application verified it.
 
+Make errors actionable and fix them where they appear:
+
+- No internal language ("Sheet sheet-1 is 296 × 210 mm", "command cannot change history"). Say what is wrong in plain words, show it visually, and put the fix button on the same row.
+- If the app can fix it safely, it fixes it without asking (counts that disagree: update the dependent value). Out-of-range input snaps to the nearest valid value instead of showing a red error.
+- Edit values on the row that reports the problem (name the recipient on the preflight row, show a thumbnail beside a low-resolution warning). One click per fix.
+- Setup (API key, sign-in, printer) appears where it is first needed, not buried in Settings, and external sign-ins open and complete automatically.
+- Every error banner has "Copy error". The copied text holds time, message, screen, app version and the last 10 user actions, so a bug report needs no follow-up question. Add "Retry" where it applies.
+- No black screens, silent failures or disabled buttons with no reason. A startup failure has its own designed screen with the same copy and retry actions.
+- Guard every global key handler: `event.key` can be undefined (autofill, synthetic events), so `e.key?.toLowerCase()`. Fix the same bug in every handler, not just the one that crashed.
+- Browser storage has quotas. Keep large binary data (images, textures) in IndexedDB and only references in localStorage, catch `QuotaExceededError`, tell the user plainly that changes were not saved, and never drop the data silently.
+
 ## 10. Feedback and system visibility
 
 - Acknowledge actions immediately.
@@ -183,6 +203,12 @@ Never claim data is safe, saved, backed up, or recovered unless the application 
 - Keep the interface responsive during background work.
 
 Expose technical substeps only when they help the user understand progress or resolve a problem.
+
+- Pending work shows a spinner on the control that started it. Never freeze the page or grey out the whole screen for one action.
+- Long operations must not block the UI thread; a button that starts a slow job stays responsive and the rest of the app stays usable.
+- Saving is automatic with a visible "Saved" state. Ctrl+S (Cmd+S) still works, and standard shortcuts (undo, redo, cut, copy, paste) behave as in any native app.
+- Generated files go to a sensible folder without asking, with "Open" and "Show in folder" actions.
+- Loading screens are designed (logo, blurred or skeleton background), not a blank page. Use shared `Skeleton`, `EmptyState` and `ProgressLine` components, and give indeterminate progress a label that says what is happening.
 
 ## 11. Layout and responsiveness
 
@@ -207,6 +233,25 @@ Clipped or colliding content is the most visible defect a user can see. Treat it
 - Spare space must be distributed on purpose. A large empty hole inside a card, or a tiny element lost in a large panel, is also a layout bug: cap the size of sparse cards or balance their content.
 
 For desktop applications, respect the expectations of professional desktop software rather than blindly applying mobile or web patterns.
+
+### Hierarchy and structure patterns
+
+- Put blocking items first and expanded; warnings and passes collapsed. Failures sort to the top.
+- Reading pages (status, roadmap, tests, logs, history) are centered, narrow and padded, never stretched edge to edge.
+- Nothing eats the workspace: no oversized headers, gutters or tab previews, and nothing too small to use.
+- Sections are collapsible and remember their state. Menus and popovers close on click outside and on Escape.
+- Side panels (layers, inspector, library) can be resized with a splitter, hidden, and restored with their width remembered. Clamp widths to a min and max, fall back to defaults when the stored value is unreadable, and give the splitter arrow-key control (Shift for a larger step).
+- Navigation bars that can overflow scroll horizontally instead of wrapping or clipping, and keep the current item visible. The most-used global control (Settings) stays always visible.
+- Group navigation the way the user's real task is grouped (cover, spreads, back), not the way the code is organized.
+
+### Phones and small screens
+
+The app must work as well on a phone as on a desktop. Design both from the start, and look at both.
+
+- Use container queries or size tiers so each card hides its least important parts rather than overflowing.
+- Respect `env(safe-area-inset-*)` for fixed bars, and keep targets at least 40 to 44 px.
+- Panels become drawers or sheets, tables become cards or scroll with a pinned first column, and hover-only affordances get a visible tap alternative.
+- Never rely on hover, right-click or keyboard shortcuts alone for an action.
 
 ## 12. Data tables
 
@@ -238,6 +283,19 @@ Every table, in every app, is a working tool, not a static grid. Build it once a
 - **Fewer chrome bands.** One top bar, not a dark header plus a grey nav plus a banner before the content. Big KPI numbers carry their own context (a proportion bar, a label next to the number), and leave no dead gap below them.
 - **Cards share one design.** In a feed, use one card layout in a uniform 4, 3, 2 or 1 column grid, the whole card is the link, filters appear as removable chips, and the sort order is a visible choice.
 
+### Power-user patterns worth having
+
+- **Command palette.** Ctrl+K (Cmd+K) opens search from anywhere: projects, pages, settings and actions in one ranked list, arrow keys and Enter to run, Escape to close. Every open starts with an empty query. Rank exact and prefix matches first and tolerate camelCase and typos. If the search is semantic, fall back to plain matching when the key or network is missing.
+- **Context menus.** Right-click gives text fields the native cut, copy, paste and select all (in desktop shells that lack them), and items elsewhere their own actions. Disabled entries stay visible and say why.
+- **Icons carry meaning.** Page titles, nav items, header buttons, table columns, filter pills and every dropdown value have a meaningful icon sized to the text (sun for light, moon for dark). Redraw any icon that is generic, ugly or physically wrong, and use the product's own icon, never the framework default.
+- **Filter pills** start all selected with the count inside, and a click toggles them.
+- **Light and dark** are both finished: no dark leftovers in light mode or the reverse. Check every popover, dialog and chart.
+- **Previews tell the truth.** 2D, 3D, thumbnails and printed or exported output agree (corners, textures, fonts, cutouts, positions, mirroring). Changing a setting updates the preview at once. Wherever 3D is shown it can rotate, and a selection handle sits on its object, follows it and hides with it. Hovering a layer in a list highlights it on the canvas.
+- **Sensible defaults.** The default new item is clean (no sample text or decoration). Never ask for what the app does not need, and never hard-code what belongs to the user (their printer, their name).
+- **Do not remove a capability while merging or simplifying screens.** Merging two views must keep what each could do (rotation, export, filters).
+- **Graphs** have readable scales, labelled series, a legend you can click to isolate a series, and values on hover.
+- **Live developer feedback.** Show the build version and time, a "new version available" banner and an honest connectivity state in a status bar, so users and testers know which build they are looking at.
+
 ## 14. Accessibility
 
 Accessibility is a baseline requirement, built in from the start.
@@ -250,6 +308,9 @@ Accessibility is a baseline requirement, built in from the start.
 - Respect reduced-motion preferences.
 - Keep disabled states understandable.
 - Support assistive technologies where the framework permits.
+- Announce changing status text with `role="status"` or `aria-live="polite"` (zoom level, progress, save state, toasts). Errors that block use `role="alert"`.
+- Mark purely decorative icons and skeletons `aria-hidden`; give icon-only buttons an accessible name.
+- Put one global `@media (prefers-reduced-motion: reduce)` rule in the stylesheet that disables transitions, animations and smooth scrolling.
 
 ## 15. Motion and animation
 
@@ -291,6 +352,12 @@ Do not merely restyle a fundamentally confusing interface. Rethink its structure
 
 A task is not complete just because the code compiles. Editing CSS and reporting "fixed" without having looked at the rendered result is not done: open the real screen (browser pane, screenshot) at the user's real window size (large kiosk and wall displays included, not only a laptop), then scan every card for cut-off text, clipped outlines, overlaps, and empty holes. If the screen cannot be opened, say so plainly and fix the problem at the source (a tool that returns "retry", a server on the wrong port) instead of delivering unchecked changes. When the user sends a screenshot, every visible defect in it is in scope, not only the one they named; look at the whole image and list what you find before fixing.
 
+### Audit by class, not by screen
+
+A report about one screen is a report about all screens. When the user reports a defect, name its class (cut-off text, missing icon, jargon error, dead control, lost setting), search the whole app for every instance, and fix it in the shared component so it cannot come back. Add a test for anything that regressed before. Walk every flow as a first-time user, in light and dark, on desktop and phone, clicking every control and triggering every error and empty state. List each violation as screen, rule, what you saw. If you would hesitate to say "this looks good", it is a violation. Report what you fixed and what is still broken, and never claim a fix you did not see working.
+
+Judge flows, not just stills: minimize clicks, keep context during navigation, make important actions reversible, use sensible defaults, remember preferences, and never leave a control that looks functional but does nothing.
+
 ## 18. UX quality checklist
 
 Before finishing any interface task, verify:
@@ -317,6 +384,12 @@ Before finishing any interface task, verify:
 - [ ] The URL changes as I interact (menu, dialog, tab, filter, sort, selection); after a refresh the same state returns.
 - [ ] The app has `/brand`, `/changelog` and `/tests` pages.
 - [ ] A disabled control says why, and a failed action leaves the screen unchanged.
+- [ ] No subtitle, reassurance or implementation note remains that gives the user nothing to do.
+- [ ] Every error is in plain words, has its fix beside it, and offers Copy error with recent actions.
+- [ ] Pending work shows a spinner on its own button; no screen is frozen or greyed out.
+- [ ] Settings, panel sizes and choices persist across restarts; saving is automatic and visible.
+- [ ] The screen works on a phone: safe areas, 44 px targets, no hover-only actions.
+- [ ] Light and dark are both finished, and previews match the real output.
 - [ ] Accessibility requirements are respected.
 - [ ] Interactive elements provide appropriate feedback.
 - [ ] All controls perform their intended actions.

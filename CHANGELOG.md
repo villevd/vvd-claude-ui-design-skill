@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+- The design skill now covers patterns learned from the Cards app: actionable errors with Copy error and recent actions, less text, spinner on the button only, resizable remembered panels, command palette, phone and safe-area rules, storage quota handling, accessibility announcements, and auditing by defect class.
+  fr: Le skill de design couvre maintenant des motifs tirés de l’app Cards : erreurs actionnables avec « Copier l’erreur » et actions récentes, moins de texte, indicateur sur le bouton seulement, panneaux redimensionnables et mémorisés, palette de commandes, règles pour téléphone et zones sûres, gestion du quota de stockage, annonces d’accessibilité et audit par classe de défaut.
+
 ## 2026-12-09
 - Both skills now standardize page titles as "App name · Page" with a middle dot, in the page's language (for example "Management · Brand", "Autobots · Marque").
   fr: Les deux skills standardisent les titres de page sous la forme « Nom de l’app · Page » avec un point médian, dans la langue de la page (par exemple « Management · Brand », « Autobots · Marque »).

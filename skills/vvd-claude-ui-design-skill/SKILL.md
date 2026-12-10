@@ -22,7 +22,9 @@ Prioritize usability over decoration, clarity over information density, and func
 Check these before finishing any interface task. Each one is a frequent, visible failure.
 
 - Text cut off with an ellipsis, content clipped by its box, or two elements overlapping.
-- ALL CAPS in buttons, pills, badges, headers, labels, tabs or toasts.
+- ALL CAPS in buttons, pills, badges, headers, labels, tabs or toasts, including small wide-tracked micro-labels ("NAVIGATION", "PAID THIS MONTH").
+- An emoji used as an icon.
+- A page that cannot be used with the keyboard alone, or a dialog that loses focus.
 - A missing state: no empty state, no loading state, no error recovery, no reason on a disabled control.
 - Vague labels such as "Submit", "OK", "Execute" or "Processing...".
 - An error in internal language, or with no fix beside it.
@@ -188,6 +190,12 @@ Create and maintain a consistent design system suited to the product's purpose, 
 
 Never use all capitals in the interface: not in buttons, pills, badges, chips, table headers, section labels, tabs, menus, wordmarks, or toasts. Write sentence case ("Start transfer", "Last modified"). Do not use `text-transform: uppercase` (or `small-caps`) and do not type words in capitals, including in letter-spaced micro labels. Acronyms that are normally capitals (PDF, USB, QR) stay as they are. Review existing code for `text-transform: uppercase` and remove it.
 
+**No uppercase micro-labels.** A small, letter-spaced, capitalised caption above a value or section ("NAVIGATION", "PAID THIS MONTH", "STATUS") is a typical AI-template tell. Write it in sentence case at a normal size, and get the hierarchy from weight, size or color, not from capitals and tracking. Remove `letter-spacing` that exists only to dress up such labels.
+
+### No emojis as icons
+
+Never use an emoji as an icon, bullet, button glyph, status marker or empty-state picture. Emojis render differently on every operating system, ignore the theme colors, cannot be sized or aligned to the text, and read as unfinished. Use the product's own SVG icon set (one family, one stroke weight, sized to the text and colored with `currentColor`). Emojis are fine only inside text the user wrote. Review existing code and remove them from the interface.
+
 ## 6. Avoid generic AI-generated design
 
 Do not default to a generic dashboard aesthetic. Avoid:
@@ -326,6 +334,13 @@ Accessibility is a baseline requirement, built in from the start.
 
 - Maintain sufficient text and control contrast and readable typography.
 - Support keyboard navigation with a logical tab order and visible focus indicators.
+- **Keyboard walkthrough.** Before finishing any screen, put the mouse aside and Tab through the whole page, then Shift+Tab back:
+  - The focus order follows the visual and reading order, and every control, link and row action is reachable. Nothing reachable is invisible, and nothing useful is unreachable.
+  - Every focused element shows a visible focus ring (at least 3:1 contrast against its surroundings). Never remove `outline` without a replacement.
+  - Add a "Skip to content" link as the first focusable element. It is hidden until focused, then jumps past the header and navigation to the main region.
+  - A dialog, drawer or menu traps focus: Tab and Shift+Tab cycle inside it, the first control gets focus on open, Esc closes it, and the page behind is inert.
+  - On close, focus returns to the control that opened it (or to the next sensible element if that control is gone). Focus is never lost to the page body.
+  - Use native `<button>`, `<a>` and form controls, not clickable `div`s. Enter and Space activate buttons, arrow keys move inside menus, tabs and tables.
 - Provide meaningful accessible names and labels.
 - Provide appropriate target sizes.
 - Keep disabled states understandable.
@@ -390,6 +405,8 @@ Before finishing any interface task, verify:
 - [ ] Visual styling is consistent, built from shared tokens and components.
 - [ ] Every table has icons, sortable headers, search, and editable (show, hide, reorder, resize) columns that are remembered.
 - [ ] Numbers from outside say their source and time; estimates are labelled; missing values read "not reported".
+- [ ] I tabbed through the whole page: logical order, visible focus ring, skip link, focus trapped in dialogs and restored on close.
+- [ ] No emoji is used as an icon, and no uppercase or letter-spaced micro-label remains.
 - [ ] The URL changes as I interact (menu, dialog, tab, filter, sort, selection); after a refresh the same state returns.
 - [ ] The app has `/brand`, `/changelog` and `/tests` pages.
 - [ ] A disabled control says why, and a failed action leaves the screen unchanged.

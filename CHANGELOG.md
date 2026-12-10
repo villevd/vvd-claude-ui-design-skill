@@ -1,4 +1,6 @@
 # Changelog
+- The quality skill now asks for a launcher that, when the app is already running, shows a boxed prompt (PID, status, memory) and offers to kill the old process and start the new one, instead of failing.
+  fr: Le skill de qualité demande maintenant un lanceur qui, si l'app tourne déjà, affiche un encadré (PID, état, mémoire) et propose de fermer l'ancien processus pour démarrer le nouveau, au lieu d'échouer.
 ## 2026-12-10
 - `ui-critique-loop` now documents the one-time Autobots OpenAI setup (including the temperature fix GPT-6 models need) and a reliable way to take the screenshot.
   fr: `ui-critique-loop` documente maintenant la configuration unique d'OpenAI dans Autobots (dont le réglage de température requis par les modèles GPT-6) et une façon fiable de prendre la capture.

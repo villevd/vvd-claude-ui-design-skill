@@ -100,6 +100,9 @@ Write interface text for humans, not developers.
 
 Messages should say what happened, why it matters, and what the user can do next.
 
+- Translation keys are the English text itself. Every string is written in plain English at the call site, and the catalog maps it to each language. Placeholders (`{0}`, `{1}`) cover text with a count or name in it, and a test fails when a catalog entry is missing. Never mix two languages in one sentence: a short pattern must not translate a piece of an English sentence.
+- Mark text that must stay as it is in every language (names, ids, paths, branch names, the language's own name in the picker) so the translator never touches it: `data-notr`.
+
 Less text is the default. Audit every screen for these:
 
 - Delete subtitles, reassurances ("Your key stays on this computer"), implementation notes and status prose that gives the user nothing to do.
@@ -120,6 +123,8 @@ Create and maintain a consistent design system suited to the product's purpose, 
 - Put the tokens first: one block at the top of the stylesheet holding neutral surfaces, one accent for action and selection, semantic colors that only ever mean success, warning, error, and a single type scale and spacing scale (4px grid). Everything below uses them.
 - Reuse the project's shared components; never restyle a component inside one screen. Put every UI string in the i18n files so a missing key fails the build, and test that no text is hardcoded.
 - Hover, press and selection change color only, never size or position.
+- Ship color themes as token sets only. A theme gallery lists each theme by name with a one-line note and a row of three swatches (background, accent, text), and "Match my computer" comes first. A theme changes tokens, never component code, so every theme gets the same buttons, dialogs and tables.
+- Use the monospace token for ids, hashes, file paths, branch names and version numbers, so a user can tell at a glance which text they can copy as data.
 
 ### No ALL CAPS
 
@@ -159,6 +164,24 @@ Every interactive element must communicate its purpose and current state: defaul
 - Use tooltips as supplements, never as replacements for essential labels.
 - Avoid unnecessary modal dialogs.
 - Follow platform-native conventions where practical.
+
+### Undo instead of confirmation
+
+Reversible actions happen at once and show a notice with an Undo button. Ask for confirmation only before what cannot be undone.
+
+- Change the screen first, then ask the server. If the server refuses, put the old value back and say why in the same notice. Example: "Auto-merge on for alpha", with Undo; if the runner is offline, the switch flips back and the notice reads "Could not change alpha: the runner is offline".
+- Keep an Undo notice up about 9 seconds, longer than a plain notice, and keep it up while the pointer or focus is on it.
+- Hide a rejected item instead of deleting it. Put it in a collapsed "Vetoed" section with a Restore button, and state what the veto does: "Never queued, never proposed again".
+- Reordering, renaming and toggling never need a dialog. A reset that loses user work gets one, with a note on what stays.
+
+### Dialogs
+
+A dialog asks one question, in plain words, and every dialog is built by one shared helper, never per screen.
+
+- The title is the question: "Reset the project order?". One sentence of message says what happens. A scrollable list under "Applies to 3 projects" shows what it touches. A short note says what it will not do: "Tasks still run by priority".
+- The confirm button names the action: "Reset to A to Z", "Delete file". Never "OK" or "Yes". Red is for destructive, irreversible actions only.
+- Esc, a click on the backdrop and Cancel all say no. Enter submits a single-line field. A required field left empty shows its message beside the field with `role="alert"` and keeps focus there.
+- A text field the AI drafted follows the provenance rule in section 13.
 
 ## 9. Error prevention and recovery
 
@@ -210,6 +233,26 @@ Expose technical substeps only when they help the user understand progress or re
 - Generated files go to a sensible folder without asking, with "Open" and "Show in folder" actions.
 - Loading screens are designed (logo, blurred or skeleton background), not a blank page. Use shared `Skeleton`, `EmptyState` and `ProgressLine` components, and give indeterminate progress a label that says what is happening.
 
+### Progress that tells the truth
+
+- Estimate from history: the remaining time of a step is the average of earlier finished runs of that same step on this machine. Until one has finished, show "estimating…", never a guess.
+- Show elapsed time that counts up every second, and "about 2 min left" beside it.
+- When the estimate runs out, say "longer than usual" and keep the bar moving with a slow sweep. Do not park it at 100% while the job is still running.
+- A progress line opens the full list of steps when clicked, so the summary never hides the detail.
+
+### Bulk operations
+
+Running one action on many items (commit, sync, retry) uses one dialog with one row per item.
+
+- Each row has its own state: waiting, working, done, nothing to do, or failed. Each working row has its own spinner, bar and time.
+- A strip above the rows shows the counts, the time spent, the time left and one overall bar.
+- One failed item does not stop the rest. Failed rows sort to the top with "Try again" on that row only.
+
+### Notices
+
+- A plain notice stays about 3.5 seconds, an error 7 seconds, and an Undo notice 9 seconds. Hovering or focusing it keeps it, and it fades before it disappears.
+- Errors use `role="alert"`; every other notice uses `role="status"`.
+
 ## 11. Layout and responsiveness
 
 - Avoid unnecessary fixed dimensions; use sensible minimum and maximum sizes.
@@ -251,6 +294,7 @@ The app must work as well on a phone as on a desktop. Design both from the start
 - Use container queries or size tiers so each card hides its least important parts rather than overflowing.
 - Respect `env(safe-area-inset-*)` for fixed bars, and keep targets at least 40 to 44 px.
 - Panels become drawers or sheets, tables become cards or scroll with a pinned first column, and hover-only affordances get a visible tap alternative.
+- Four main destinations go in a bottom tab bar, and everything else sits behind a "More" tab that opens a sheet: a grab handle, one row per destination with its icon and a chevron. The current destination carries `aria-current`, even when it is inside the sheet.
 - Never rely on hover, right-click or keyboard shortcuts alone for an action.
 
 ## 12. Data tables
@@ -274,6 +318,8 @@ Every table, in every app, is a working tool, not a static grid. Build it once a
 - **Never show an estimate as confirmed.** Keep exact values and estimates visually distinct and labelled (an estimated window is not an exact date).
 - **Every view is a link, and the URL changes as the user interacts.** Page, tab, filter, sort, search text, open menu, drawer, dialog, expanded section and selected item are written to the URL the moment they change, so a refresh, Back or a pasted link returns to the same state (open menu included). Push a history entry for navigation and overlays (Back closes the dialog), replace it for typing and dragging, and omit defaults to keep URLs short.
 - **Standard pages.** Every web app has `/brand` (living style guide from the real tokens and components), `/changelog` (the changelog in the user's language, newest first) and `/tests` (the latest generated test report). See `ensure-high-quality`. A shared link to an item opens it and highlights it for a moment, even if the current filters would have hidden it; add a "Copy link" action to cards.
+- **Attributed text.** A field the AI drafted says so beneath it: "Written by AI from your changes. Edit it freely." The draft fills the box only when it is empty, never over what the user typed. "Write again" replaces the text on request, and a failed draft says "Could not write one. Type your own." beside the field.
+- **Estimates are marked.** Projections carry "est." in the label ("week average, est."). A locked switch or disabled control gives its reason in its tooltip ("Locked by your team policy").
 - **Remember choices.** Reopen on the last tab, keep the last filters, columns and density, and remember wizard answers, scoped per browser. Offer "Reset view" where memory could confuse.
 - **Page titles: "App name · Page".** Every page's `<title>` (and `og:title`) is the app name, a middle dot (U+00B7) with a space on each side, then the page name in the page's language: "Management · Brand", "Autobots · Marque", "Chess XP · Brand". The landing page is the app name alone. Never a hyphen, dash, pipe or colon, and never the page first. One shared helper sets it, and it updates when the language changes.
 - **One name per thing.** The nav label and the page title use the same word ("Runs", not "Workflow runs" in one place and "Runs" in another).
@@ -286,7 +332,7 @@ Every table, in every app, is a working tool, not a static grid. Build it once a
 ### Power-user patterns worth having
 
 - **Command palette.** Ctrl+K (Cmd+K) opens search from anywhere: projects, pages, settings and actions in one ranked list, arrow keys and Enter to run, Escape to close. Every open starts with an empty query. Rank exact and prefix matches first and tolerate camelCase and typos. If the search is semantic, fall back to plain matching when the key or network is missing.
-- **Context menus.** Right-click gives text fields the native cut, copy, paste and select all (in desktop shells that lack them), and items elsewhere their own actions. Disabled entries stay visible and say why.
+- **Context menus.** Right-click gives text fields the native cut, copy, paste and select all (in desktop shells that lack them), and items elsewhere their own actions. Disabled entries stay visible and say why. Group copy actions under one "Copy" submenu (task id, title, link, pull request link), each with its own short confirmation ("Link copied"), instead of a flat list.
 - **Icons carry meaning.** Page titles, nav items, header buttons, table columns, filter pills and every dropdown value have a meaningful icon sized to the text (sun for light, moon for dark). Redraw any icon that is generic, ugly or physically wrong, and use the product's own icon, never the framework default.
 - **Filter pills** start all selected with the count inside, and a click toggles them.
 - **Light and dark** are both finished: no dark leftovers in light mode or the reverse. Check every popover, dialog and chart.

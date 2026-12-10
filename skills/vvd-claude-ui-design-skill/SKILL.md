@@ -25,10 +25,11 @@ Check these before finishing any interface task. Each one is a frequent, visible
 - ALL CAPS in buttons, pills, badges, headers, labels, tabs or toasts.
 - A missing state: no empty state, no loading state, no error recovery, no reason on a disabled control.
 - Vague labels such as "Submit", "OK", "Execute" or "Processing...".
+- An error in internal language, or with no fix beside it.
 - A success message, or a "saved" or "backed up" claim, that the app did not verify.
 - An outside number with no source or time, an estimate shown as a fact, or a missing value shown as `0`.
-- Hover or press that changes size or position instead of colour.
-- Hardcoded text or colours inside a screen instead of i18n files and shared tokens and components.
+- Hover or press that changes size or position instead of color.
+- Hardcoded text or colors inside a screen instead of i18n files and shared tokens and components.
 - A table without icons, sorting, search or remembered columns.
 - A dialog, tab, filter or sort that does not change the URL.
 - A control that does nothing yet.
@@ -67,6 +68,11 @@ Design explicitly for initial, empty, configuration, loading, ready, processing,
 - Keep the interface responsive during background work. Allow cancellation when it is technically safe.
 - Show long visual jobs (stitching, scanning, syncing) as live progress, with zoom, pan and hover, rather than a spinner.
 - Expose technical substeps only when they help the user understand progress or resolve a problem.
+- Pending work shows a spinner on the control that started it. Never freeze the page or grey out the whole screen for one action.
+- Long operations must not block the UI thread; a button that starts a slow job stays responsive and the rest of the app stays usable.
+- Saving is automatic with a visible "Saved" state. Ctrl+S (Cmd+S) still works, and standard shortcuts (undo, redo, cut, copy, paste) behave as in any native app.
+- Generated files go to a sensible folder without asking, with "Open" and "Show in folder" actions.
+- Loading screens are designed (logo, blurred or skeleton background), not a blank page. Use shared `Skeleton`, `EmptyState` and `ProgressLine` components, and give indeterminate progress a label that says what is happening.
 
 ### Feedback on actions
 
@@ -90,6 +96,17 @@ A failed action leaves the screen exactly as it was and says what failed. Preser
 
 Never claim data is safe, saved, backed up, or recovered unless the application verified it. Never show unsupported success messages.
 
+Make errors actionable and fix them where they appear:
+
+- No internal language ("Sheet sheet-1 is 296 × 210 mm", "command cannot change history"). Say what is wrong in plain words, show it visually, and put the fix button on the same row.
+- If the app can fix it safely, it fixes it without asking (counts that disagree: update the dependent value). Out-of-range input snaps to the nearest valid value instead of showing a red error.
+- Edit values on the row that reports the problem (name the recipient on the preflight row, show a thumbnail beside a low-resolution warning). One click per fix.
+- Setup (API key, sign-in, printer) appears where it is first needed, not buried in Settings, and external sign-ins open and complete automatically.
+- Every error banner has "Copy error". The copied text holds time, message, screen, app version and the last 10 user actions, so a bug report needs no follow-up question. Add "Retry" where it applies.
+- No black screens, silent failures or disabled buttons with no reason. A startup failure has its own designed screen with the same copy and retry actions.
+- Guard every global key handler: `event.key` can be undefined (autofill, synthetic events), so `e.key?.toLowerCase()`. Fix the same bug in every handler, not just the one that crashed.
+- Browser storage has quotas. Keep large binary data (images, textures) in IndexedDB and only references in localStorage, catch `QuotaExceededError`, tell the user plainly that changes were not saved, and never drop the data silently.
+
 ### Prevention
 
 - Validate inputs at appropriate times. Detect invalid configurations before execution.
@@ -98,6 +115,26 @@ Never claim data is safe, saved, backed up, or recovered unless the application 
 - Require confirmation only for genuinely destructive or irreversible operations; avoid confirmation fatigue for routine, reversible actions.
 - Actions that change something outside the screen ask first and show what will change.
 - Allow a cancelled operation to stop cleanly when it is technically safe.
+
+### Progress that tells the truth
+
+- Estimate from history: the remaining time of a step is the average of earlier finished runs of that same step on this machine. Until one has finished, show "estimating…", never a guess.
+- Show elapsed time that counts up every second, and "about 2 min left" beside it.
+- When the estimate runs out, say "longer than usual" and keep the bar moving with a slow sweep. Do not park it at 100% while the job is still running.
+- A progress line opens the full list of steps when clicked, so the summary never hides the detail.
+
+### Bulk operations
+
+Running one action on many items (commit, sync, retry) uses one dialog with one row per item.
+
+- Each row has its own state: waiting, working, done, nothing to do, or failed. Each working row has its own spinner, bar and time.
+- A strip above the rows shows the counts, the time spent, the time left and one overall bar.
+- One failed item does not stop the rest. Failed rows sort to the top with "Try again" on that row only.
+
+### Notices
+
+- A plain notice stays about 3.5 seconds, an error 7 seconds, and an Undo notice 9 seconds. Hovering or focusing it keeps it, and it fades before it disappears.
+- Errors use `role="alert"`; every other notice uses `role="status"`.
 
 ## 4. Human language and microcopy
 
@@ -123,15 +160,29 @@ Write interface text for humans, not developers.
 | Confirm | Delete file |
 | Processing... | Saving your changes... |
 
+- Translation keys are the English text itself. Every string is written in plain English at the call site, and the catalog maps it to each language. Placeholders (`{0}`, `{1}`) cover text with a count or name in it, and a test fails when a catalog entry is missing. Never mix two languages in one sentence: a short pattern must not translate a piece of an English sentence.
+- Mark text that must stay as it is in every language (names, ids, paths, branch names, the language's own name in the picker) so the translator never touches it: `data-notr`.
+
+Less text is the default. Audit every screen for these:
+
+- Delete subtitles, reassurances ("Your key stays on this computer"), implementation notes and status prose that gives the user nothing to do.
+- Prefer an icon or a drawing to a sentence. Sizes, margins, page fit and equipment are shown, not described.
+- Labels say what the control does now ("Edit"), never its history or implementation ("Moved from the header"). If a hint would be useless, omit it.
+- Use human formats: relative times ("3 hours ago"), versions as "v1.446", measurements in the user's unit (cm or inches), limits in the unit people think in (stapler capacity in pages, not millimetres).
+- A picker shows what it picks: fonts in their own face, colors as swatches, icons beside values. Long lists are searchable.
+- Offer a unit toggle (mm, cm, in) on numeric fields. Store one native unit and convert only for display and typing, so switching never changes saved data.
+
 ## 5. Visual design system
 
-Create and maintain a consistent design system suited to the product's purpose, platform, and audience. Centralize colours, typography, spacing, corner radii, borders, shadows, icon sizes, component dimensions, animation durations, and interaction states.
+Create and maintain a consistent design system suited to the product's purpose, platform, and audience. Centralize colors, typography, spacing, corner radii, borders, shadows, icon sizes, component dimensions, animation durations, and interaction states.
 
-- Put the tokens first: one block at the top of the stylesheet holding neutral surfaces, one accent for action and selection, semantic colours that only ever mean success, warning, or error, and a single type scale and spacing scale on a 4px grid (multiples of 4 or 8). Everything below uses them.
-- Prefer reusable components over one-off styling. Keep buttons, inputs, dropdowns, checkboxes, dialogs, tables, navigation, tooltips, notifications, and status indicators visually consistent. Reuse the project's shared components; never restyle a component inside one screen.
+- Put the tokens first: one block at the top of the stylesheet holding neutral surfaces, one accent for action and selection, semantic colors that only ever mean success, warning, or error, and a single type scale and spacing scale on a 4px grid (multiples of 4 or 8). Everything below uses them.
+- Prefer reusable components over one-off styling. Keep buttons, inputs, dropdowns, checkboxes, dialogs, tables, navigation, tooltips, notifications, and status indicators visually consistent. Reuse the project's shared components; never restyle a component inside one screen. Put every UI string in the i18n files so a missing key fails the build, and test that no text is hardcoded.
 - Do not impose a visual style without considering the existing product identity and platform conventions.
-- Hover, press and selection change colour only, never size or position.
-- Never communicate important information by colour alone.
+- Hover, press and selection change color only, never size or position.
+- Never communicate important information by color alone.
+- Ship color themes as token sets only. A theme gallery lists each theme by name with a one-line note and a row of three swatches (background, accent, text), and "Match my computer" comes first. A theme changes tokens, never component code, so every theme gets the same buttons, dialogs and tables.
+- Use the monospace token for ids, hashes, file paths, branch names and version numbers, so a user can tell at a glance which text they can copy as data.
 
 ### No ALL CAPS
 
@@ -145,7 +196,7 @@ Do not default to a generic dashboard aesthetic. Avoid:
 - Unnecessary gradients, glow effects, and glassmorphism
 - Excessively rounded components
 - Decorative icons that communicate nothing
-- Arbitrary accent colours
+- Arbitrary accent colors
 - Large headings that waste usable space
 - Excessive badges and pills
 - Gratuitous animations
@@ -165,6 +216,24 @@ Every interactive element must communicate its purpose and current state: defaul
 - Use tooltips as supplements, never as replacements for essential labels.
 - Avoid unnecessary modal dialogs.
 - Follow platform-native conventions where practical.
+
+### Undo instead of confirmation
+
+Reversible actions happen at once and show a notice with an Undo button. Ask for confirmation only before what cannot be undone.
+
+- Change the screen first, then ask the server. If the server refuses, put the old value back and say why in the same notice. Example: "Auto-merge on for alpha", with Undo; if the runner is offline, the switch flips back and the notice reads "Could not change alpha: the runner is offline".
+- Keep an Undo notice up about 9 seconds, longer than a plain notice, and keep it up while the pointer or focus is on it.
+- Hide a rejected item instead of deleting it. Put it in a collapsed "Vetoed" section with a Restore button, and state what the veto does: "Never queued, never proposed again".
+- Reordering, renaming and toggling never need a dialog. A reset that loses user work gets one, with a note on what stays.
+
+### Dialogs
+
+A dialog asks one question, in plain words, and every dialog is built by one shared helper, never per screen.
+
+- The title is the question: "Reset the project order?". One sentence of message says what happens. A scrollable list under "Applies to 3 projects" shows what it touches. A short note says what it will not do: "Tasks still run by priority".
+- The confirm button names the action: "Reset to A to Z", "Delete file". Never "OK" or "Yes". Red is for destructive, irreversible actions only.
+- Esc, a click on the backdrop and Cancel all say no. Enter submits a single-line field. A required field left empty shows its message beside the field with `role="alert"` and keeps focus there.
+- A text field the AI drafted follows the provenance rule in section 10.
 
 ## 8. Layout, responsiveness and content fit
 
@@ -188,6 +257,26 @@ Clipped or colliding content is the most visible defect a user can see. Treat it
 - Do not stack decoration (seasonal effects, ambient glow, particles) over readable content.
 - Spare space must be distributed on purpose. A large empty hole inside a card, or a tiny element lost in a large panel, is also a layout bug: cap the size of sparse cards or balance their content.
 
+### Hierarchy and structure patterns
+
+- Put blocking items first and expanded; warnings and passes collapsed. Failures sort to the top.
+- Reading pages (status, roadmap, tests, logs, history) are centered, narrow and padded, never stretched edge to edge.
+- Nothing eats the workspace: no oversized headers, gutters or tab previews, and nothing too small to use.
+- Sections are collapsible and remember their state. Menus and popovers close on click outside and on Escape.
+- Side panels (layers, inspector, library) can be resized with a splitter, hidden, and restored with their width remembered. Clamp widths to a min and max, fall back to defaults when the stored value is unreadable, and give the splitter arrow-key control (Shift for a larger step).
+- Navigation bars that can overflow scroll horizontally instead of wrapping or clipping, and keep the current item visible. The most-used global control (Settings) stays always visible.
+- Group navigation the way the user's real task is grouped (cover, spreads, back), not the way the code is organized.
+
+### Phones and small screens
+
+The app must work as well on a phone as on a desktop. Design both from the start, and look at both.
+
+- Use container queries or size tiers so each card hides its least important parts rather than overflowing.
+- Respect `env(safe-area-inset-*)` for fixed bars, and keep targets at least 40 to 44 px.
+- Panels become drawers or sheets, tables become cards or scroll with a pinned first column, and hover-only affordances get a visible tap alternative.
+- Four main destinations go in a bottom tab bar, and everything else sits behind a "More" tab that opens a sheet: a grab handle, one row per destination with its icon and a chevron. The current destination carries `aria-current`, even when it is inside the sheet.
+- Never rely on hover, right-click or keyboard shortcuts alone for an action.
+
 ## 9. Data tables
 
 Every table, in every app, is a working tool, not a static grid. Build it once as a shared component and reuse it everywhere (storage's `SortHeader` and column state, management's shared table engine).
@@ -199,7 +288,7 @@ Every table, in every app, is a working tool, not a static grid. Build it once a
 - **Export.** "Export CSV" downloads exactly the rows shown, in the sort and filter order. Prefix cells starting with `=`, `+`, `-` or `@` so a spreadsheet does not run them.
 - **Keyboard.** Arrow keys move between cells; headers are buttons with focus rings.
 - **Footer.** Totals only for numeric columns, counting only cells that have a value.
-- **Status.** Use a dot or icon plus a word, never colour alone. A feature that is simply not installed or not configured is quiet grey, not red: red means something failed.
+- **Status.** Use a dot or icon plus a word, never color alone. A feature that is simply not installed or not configured is quiet grey, not red: red means something failed.
 - **Look.** No zebra stripes and no heavy header chips. Light row separators, sentence-case headers, and numbers right-aligned in a tabular font.
 - Empty, loading and error states follow section 3.
 
@@ -209,12 +298,27 @@ Every table, in every app, is a working tool, not a static grid. Build it once a
 - **Never show an estimate as confirmed.** Keep exact values and estimates visually distinct and labelled (an estimated window is not an exact date).
 - **Every view is a link, and the URL changes as the user interacts.** Page, tab, filter, sort, search text, open menu, drawer, dialog, expanded section and selected item are written to the URL the moment they change, so a refresh, Back, or a pasted link returns to the same state (open menu included). Push a history entry for navigation and overlays (Back closes the dialog), replace it for typing and dragging, and omit defaults to keep URLs short.
 - **Standard pages.** Every web app has `/brand` (a living style guide built from the real tokens and components), `/changelog` (the changelog in the user's language, newest first) and `/tests` (the latest generated test report). See `ensure-high-quality`. A shared link to an item opens it and highlights it for a moment, even if the current filters would have hidden it. Add a "Copy link" action to cards.
+- **Attributed text.** A field the AI drafted says so beneath it: "Written by AI from your changes. Edit it freely." The draft fills the box only when it is empty, never over what the user typed. "Write again" replaces the text on request, and a failed draft says "Could not write one. Type your own." beside the field.
+- **Estimates are marked.** Projections carry "est." in the label ("week average, est."). A locked switch or disabled control gives its reason in its tooltip ("Locked by your team policy").
 - **Remember choices.** Reopen on the last tab, keep the last filters, columns and density, and remember wizard answers, scoped per browser. Offer "Reset view" where memory could confuse.
 - **Page titles: "App name · Page".** Every page's `<title>` (and `og:title`) is the app name, a middle dot (U+00B7) with a space on each side, then the page name in the page's language: "Management · Brand", "Autobots · Marque", "Chess XP · Brand". The landing page is the app name alone. Never a hyphen, dash, pipe, or colon, and never the page name first. One shared helper sets it, and it updates when the language changes.
 - **One name per thing.** The nav label and the page title use the same word ("Runs", not "Workflow runs" in one place and "Runs" in another).
 - **Fewer chrome bands.** One top bar, not a dark header plus a grey nav plus a banner before the content. Big KPI numbers carry their own context (a proportion bar, a label next to the number), and leave no dead gap below them.
 - **Cards share one design.** In a feed, use one card layout in a uniform 4, 3, 2 or 1 column grid, make the whole card the link, show filters as removable chips, and make the sort order a visible choice.
 - **Show the work as it happens** is covered in section 3.
+
+### Power-user patterns worth having
+
+- **Command palette.** Ctrl+K (Cmd+K) opens search from anywhere: projects, pages, settings and actions in one ranked list, arrow keys and Enter to run, Escape to close. Every open starts with an empty query. Rank exact and prefix matches first and tolerate camelCase and typos. If the search is semantic, fall back to plain matching when the key or network is missing.
+- **Context menus.** Right-click gives text fields the native cut, copy, paste and select all (in desktop shells that lack them), and items elsewhere their own actions. Disabled entries stay visible and say why. Group copy actions under one "Copy" submenu (task id, title, link, pull request link), each with its own short confirmation ("Link copied"), instead of a flat list.
+- **Icons carry meaning.** Page titles, nav items, header buttons, table columns, filter pills and every dropdown value have a meaningful icon sized to the text (sun for light, moon for dark). Redraw any icon that is generic, ugly or physically wrong, and use the product's own icon, never the framework default.
+- **Filter pills** start all selected with the count inside, and a click toggles them.
+- **Light and dark** are both finished: no dark leftovers in light mode or the reverse. Check every popover, dialog and chart.
+- **Previews tell the truth.** 2D, 3D, thumbnails and printed or exported output agree (corners, textures, fonts, cutouts, positions, mirroring). Changing a setting updates the preview at once. Wherever 3D is shown it can rotate, and a selection handle sits on its object, follows it and hides with it. Hovering a layer in a list highlights it on the canvas.
+- **Sensible defaults.** The default new item is clean (no sample text or decoration). Never ask for what the app does not need, and never hard-code what belongs to the user (their printer, their name).
+- **Do not remove a capability while merging or simplifying screens.** Merging two views must keep what each could do (rotation, export, filters).
+- **Graphs** have readable scales, labelled series, a legend you can click to isolate a series, and values on hover.
+- **Live developer feedback.** Show the build version and time, a "new version available" banner and an honest connectivity state in a status bar, so users and testers know which build they are looking at.
 
 ## 11. Accessibility and motion
 
@@ -226,12 +330,15 @@ Accessibility is a baseline requirement, built in from the start.
 - Provide appropriate target sizes.
 - Keep disabled states understandable.
 - Support assistive technologies where the framework permits.
-- Motion: keep transitions short and purposeful, and use motion only to communicate relationships and state changes. Avoid animations that delay actions or add movement to professional workflows. Never prioritize animation over performance. Respect reduced-motion preferences. If an animation does not improve the experience, remove it.
+- Announce changing status text with `role="status"` or `aria-live="polite"` (zoom level, progress, save state, toasts). Errors that block use `role="alert"`.
+- Mark purely decorative icons and skeletons `aria-hidden`; give icon-only buttons an accessible name.
+- Put one global `@media (prefers-reduced-motion: reduce)` rule in the stylesheet that disables transitions, animations and smooth scrolling.
+- Motion: keep transitions short and purposeful, and use motion only to communicate relationships and state changes. Avoid animations that delay actions or add movement to professional workflows. Never prioritize animation over performance. If an animation does not improve the experience, remove it.
 
 ## 12. Technical implementation
 
 - Inspect the existing codebase and architecture first; understand the real functionality before changing its presentation.
-- Preserve existing behaviour, integrations, and safety mechanisms; reuse existing backend logic.
+- Preserve existing behavior, integrations, and safety mechanisms; reuse existing backend logic.
 - Prefer the existing framework and dependencies; avoid unnecessary dependencies and complexity.
 - Separate presentation logic from business logic.
 - Centralize styling and design tokens; build reusable, maintainable components.
@@ -261,6 +368,12 @@ A task is not complete just because the code compiles. Editing CSS and reporting
 
 When the user sends a screenshot, every visible defect in it is in scope, not only the one they named. Look at the whole image and list what you find before fixing.
 
+### Audit by class, not by screen
+
+A report about one screen is a report about all screens. When the user reports a defect, name its class (cut-off text, missing icon, jargon error, dead control, lost setting), search the whole app for every instance, and fix it in the shared component so it cannot come back. Add a test for anything that regressed before. Walk every flow as a first-time user, in light and dark, on desktop and phone, clicking every control and triggering every error and empty state. List each violation as screen, rule, what you saw. If you would hesitate to say "this looks good", it is a violation. Report what you fixed and what is still broken, and never claim a fix you did not see working.
+
+Judge flows, not just stills: minimize clicks, keep context during navigation, make important actions reversible, use sensible defaults, remember preferences, and never leave a control that looks functional but does nothing.
+
 ## 14. UX quality checklist
 
 Before finishing any interface task, verify:
@@ -270,7 +383,7 @@ Before finishing any interface task, verify:
 - [ ] Common tasks require minimal effort, and technical complexity is hidden when unnecessary.
 - [ ] Labels are clear, natural, and consistent. No ALL CAPS anywhere, and no `text-transform: uppercase`.
 - [ ] Relevant application states are handled, empty states are designed, and errors give an actionable recovery.
-- [ ] Destructive actions have appropriate safeguards. A disabled control says why, and a failed action leaves the screen unchanged.
+- [ ] Destructive actions have appropriate safeguards.
 - [ ] Layouts handle resizing and long content. No text is cut off when the user needs it, and no outline, shadow, or numeral is clipped by its container.
 - [ ] No element overlaps another (toolbars, badges, chips, and decorations included). No card has a large empty hole or a tiny lost element.
 - [ ] I looked at the rendered screen at the real display size, and checked the whole screenshot the user sent.
@@ -279,6 +392,13 @@ Before finishing any interface task, verify:
 - [ ] Numbers from outside say their source and time; estimates are labelled; missing values read "not reported".
 - [ ] The URL changes as I interact (menu, dialog, tab, filter, sort, selection); after a refresh the same state returns.
 - [ ] The app has `/brand`, `/changelog` and `/tests` pages.
+- [ ] A disabled control says why, and a failed action leaves the screen unchanged.
+- [ ] No subtitle, reassurance or implementation note remains that gives the user nothing to do.
+- [ ] Every error is in plain words, has its fix beside it, and offers Copy error with recent actions.
+- [ ] Pending work shows a spinner on its own button; no screen is frozen or greyed out.
+- [ ] Settings, panel sizes and choices persist across restarts; saving is automatic and visible.
+- [ ] The screen works on a phone: safe areas, 44 px targets, no hover-only actions.
+- [ ] Light and dark are both finished, and previews match the real output.
 - [ ] Accessibility requirements are respected, and interactive elements give appropriate feedback.
 - [ ] All controls perform their intended actions, and existing functionality and data integrity are preserved.
 - [ ] The interface remains responsive.

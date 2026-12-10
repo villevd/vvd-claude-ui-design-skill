@@ -3,7 +3,7 @@
 // Reply text goes to stdout. One JSON line (model, provider, request id, tokens) goes to stderr.
 //
 //   node ask.mjs --list-models
-//   node ask.mjs --model gpt-6.2 --image tmp/shot.png --prompt-file tmp/p1.txt [--system "..."] [--history tmp/p1-reply.txt]
+//   node ask.mjs --model gpt-6.2-sol --image tmp/shot.png --prompt-file tmp/p1.txt [--context-file tmp/ctx.txt] [--system "..."]
 //
 // Env: AUTOBOTS_URL (default http://127.0.0.1:4790), AUTOBOTS_TOKEN (only when the gateway has a token).
 // The OpenAI key is held by Autobots. This script never sees it.
@@ -44,6 +44,11 @@ if (!args.model || args.model === true) die('--model is required (list ids with 
 if (!args['prompt-file']) die('--prompt-file is required');
 
 const content = [{ type: 'text', text: readFileSync(args['prompt-file'], 'utf8') }];
+// Source excerpt (e.g. the app's CSS tokens and the selectors of the screen) so the brief names real classes.
+if (args['context-file']) {
+  const ctx = readFileSync(args['context-file'], 'utf8');
+  content.push({ type: 'text', text: `Source excerpt from the app (use its real selectors, units and variables):\n\n${ctx}` });
+}
 if (args.image) {
   const png = readFileSync(args.image).toString('base64');
   const mime = /\.jpe?g$/i.test(args.image) ? 'image/jpeg' : 'image/png';

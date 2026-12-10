@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-10
+- `ui-critique-loop` now implements fixes faster and safer: one command screenshots every size, the critique sees the app's real selectors, the brief is triaged (apply, adapt, skip) before editing, changes go in groups with shared tokens first and a screenshot check per group, and a list of known traps (CSS override order, line endings, rows cut off at the bottom) prevents the mistakes of the first test.
+  fr: `ui-critique-loop` implémente maintenant les corrections plus vite et plus sûrement : une commande prend les captures à toutes les tailles, la critique voit les vrais sélecteurs de l'app, le brief est trié (appliquer, adapter, ignorer) avant de modifier, les changements se font par groupes (jetons communs d'abord) avec une vérification par capture, et une liste de pièges connus (ordre des règles CSS, fins de ligne, rangées coupées en bas) évite les erreurs du premier test.
 - The quality skill now asks for a launcher that, when the app is already running, shows a boxed prompt (PID, status, memory) and offers to kill the old process and start the new one, instead of failing.
   fr: Le skill de qualité demande maintenant un lanceur qui, si l'app tourne déjà, affiche un encadré (PID, état, mémoire) et propose de fermer l'ancien processus pour démarrer le nouveau, au lieu d'échouer.
 - `ui-critique-loop` now documents the one-time Autobots OpenAI setup (including the temperature fix GPT-6 models need) and a reliable way to take the screenshot.

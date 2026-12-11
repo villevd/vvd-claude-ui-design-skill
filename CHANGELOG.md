@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-11
+- `ensure-high-quality` now audits graphs too (item 32b), against the new "Nicer graphs" rules.
+  fr: `ensure-high-quality` vérifie maintenant aussi les graphiques (point 32b), selon les nouvelles règles « Nicer graphs ».
 - New "Nicer graphs" section in the design skill: find every graph in the app and make each one work in light and dark, show values on hover, zoom, pan, open detail on click, and have loading, empty and error states. Also added to the common mistakes and the final checklist.
   fr: Nouvelle section « Nicer graphs » dans la skill de design : repérer tous les graphiques de l'application et faire en sorte que chacun fonctionne en clair et en sombre, affiche les valeurs au survol, se zoome, se déplace, ouvre le détail au clic, et ait des états de chargement, vide et erreur. Ajoutée aussi aux erreurs fréquentes et à la liste de vérification finale.
 - The quality skill now records what vvd-press-review actually did for items 7, 30, 31, 32 and 33: the build-defined version, a read-only test report written by a script, a changelog built into the bundle, and the owner's exception for projects that decide against CI.

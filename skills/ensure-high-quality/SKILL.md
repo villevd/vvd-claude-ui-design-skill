@@ -102,6 +102,8 @@ The full UI rules live in the `vvd-claude-ui-design-skill` skill; load it for an
 32c. **`/performance` page**: how fast the app really is, measured and never typed by hand. Shows server response time (p50, p95, p99) per route over the last hour and day, error rate, slowest requests, queue and job durations, memory and CPU where available, and in the browser the Core Web Vitals (LCP, INP, CLS) and load time, each against its target with a pass or fail mark. Charts follow the graph rules of the design skill (readable scales, hover values, a range picker kept in the URL). Says how many samples a figure comes from and when it was collected; no data yet reads "not reported", never 0.
 
 For all six pages: they live at clean URLs, use the app's tokens, work in light and dark, and are `n/a` for a CLI or a project with no web UI. A page that would expose internals on a public deployment sits behind the same access as Settings.
+32b. **Graphs**: find every chart, sparkline and map (chart libraries, `canvas`, hand-drawn `svg`) and check each against section 9a of the design skill: light and dark, hover values, zoom, pan, click for detail, legend, loading, empty and error states. One shared chart component, no per-screen copy. `n/a` when the app has no graphs.
+
 
 ## Priority 6: shipping
 

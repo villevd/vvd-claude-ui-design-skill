@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-11
+- New "Nicer graphs" section in the design skill: find every graph in the app and make each one work in light and dark, show values on hover, zoom, pan, open detail on click, and have loading, empty and error states. Also added to the common mistakes and the final checklist.
+  fr: Nouvelle section « Nicer graphs » dans la skill de design : repérer tous les graphiques de l'application et faire en sorte que chacun fonctionne en clair et en sombre, affiche les valeurs au survol, se zoome, se déplace, ouvre le détail au clic, et ait des états de chargement, vide et erreur. Ajoutée aussi aux erreurs fréquentes et à la liste de vérification finale.
 ## 2026-12-10
 - The mockup mode of `ui-critique-loop` now works like ChatGPT does by itself: one text call describes the finished picture with every label and value copied from the screenshot, then the image model redraws it with the screenshot as reference. Cheaper and truer to the real text. The old critique-first flow is still there with `--mode analyzed`.
   fr: Le mode maquette de `ui-critique-loop` fonctionne maintenant comme ChatGPT le fait de lui-même : un appel texte décrit l'image finale en copiant chaque libellé et chaque valeur de la capture, puis le modèle d'image la redessine avec la capture comme référence. Moins cher et plus fidèle au texte réel. L'ancien mode avec critique d'abord reste disponible avec `--mode analyzed`.

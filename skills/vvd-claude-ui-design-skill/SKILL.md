@@ -33,6 +33,7 @@ Check these before finishing any interface task. Each one is a frequent, visible
 - Hover or press that changes size or position instead of color.
 - Hardcoded text or colors inside a screen instead of i18n files and shared tokens and components.
 - A table without icons, sorting, search or remembered columns.
+- A graph that is static: no hover values, no zoom, no pan, no click for detail, or unreadable in dark mode (section 9a).
 - A dialog, tab, filter or sort that does not change the URL.
 - A control that does nothing yet.
 - A native browser popup (`alert`, `confirm`, `prompt`, "127.0.0.1 says"), or a popup where an inline control or an Undo would do.
@@ -316,6 +317,23 @@ Every table, in every app, is a working tool, not a static grid. Build it once a
 - **Look.** No zebra stripes and no heavy header chips. Light row separators, sentence-case headers, and numbers right-aligned in a tabular font.
 - Empty, loading and error states follow section 3.
 
+## 9a. Nicer graphs
+Every chart, graph, sparkline and map in an app is an instrument to explore, not a picture. When a task touches graphs, or asks for "nicer graphs", first find them all, then bring each one up to this list.
+
+- **Find them.** Search the code for chart libraries (`chart.js`, `recharts`, `d3`, `echarts`, `plotly`, `apexcharts`, `visx`, `uPlot`), `<canvas>`, hand-drawn `<svg>` with `path` or `rect` data, and CSS bar charts. List each graph with its page and what it shows. Build one shared chart component or theme and reuse it, never a per-screen copy.
+- **Light and dark.** Colors come from tokens that switch with the theme: series, axes, grid, labels, tooltip, selection and background. Gridlines are quiet, series keep 3:1 contrast against the background in both themes, and the chart redraws when the theme changes without a reload. Canvas charts re-read the tokens on theme change. Look at both screenshots.
+- **Hover to see the data.** Hovering (or keyboard focus) shows a tooltip with the exact value, unit, label and time, plus a crosshair or highlighted mark. For several series, show all values at that point in one tooltip, sorted. The tooltip stays inside the viewport and never hides the mark.
+- **Zoom.** Wheel or pinch zooms, a drag selects a range to zoom into, and double-click or a "Reset zoom" button returns to the full view. On time axes, zoom changes the tick detail (months, days, hours). Show the current range in words.
+- **Pan.** Drag moves the zoomed view, with arrow keys as the keyboard equivalent. Panning stops at the edges of the data.
+- **Click for more.** Where a mark stands for something (a bar, a slice, a point, a node, an event), clicking opens its detail: a side panel or the filtered table of the rows behind it. The detail state is in the URL. A mark with nothing behind it is not clickable and does not look clickable.
+- **Legend.** A legend toggles series on click and isolates one on double-click. The state is remembered.
+- **Honest scales.** Bars start at zero. Axes have labels with units, numbers use thousands separators and a tabular font, and time shows its zone. A missing value is a gap, never `0`. Say where the data comes from and when it was fetched (section 10).
+- **States.** Every graph has loading (skeleton of the same size, no layout shift), empty (what is missing and how to get data), error (plain words, Retry) and "too many points" (downsample, say so).
+- **Accessibility.** Never color alone: vary shape, dash or label too. The chart has a text summary, a "View as table" toggle and "Export CSV" or "Download PNG". Keyboard: Tab to the chart, arrows between points, Enter opens detail, `+`, `-` and `0` zoom and reset. Respect `prefers-reduced-motion`.
+- **Fit.** The chart fills its card, resizes with it, and never clips labels or overlaps its legend. On a phone, touch pan and pinch work, tooltips open on tap, and the page can still scroll past the chart.
+- **Fast.** Thousands of points stay smooth: canvas, decimation and no redraw on every mouse move.
+- **Prove it.** Screenshot each graph in light and dark, then drive hover, wheel zoom, drag pan, a click and Reset in the browser and confirm each reacts.
+
 ## 10. Trust, provenance and remembered state
 
 - **Say where a number comes from and when.** Show the source and fetch time of figures that come from outside the screen (a "fetched 10:42" caption, a tooltip, a provenance chip). A missing value reads "not reported", never `0`, `-`, or a guess.
@@ -445,6 +463,7 @@ Before finishing any interface task, verify:
 - [ ] I looked at the rendered screen at the real display size, and checked the whole screenshot the user sent.
 - [ ] Visual styling is consistent, built from shared tokens and components.
 - [ ] Every table has icons, sortable headers, search, and editable (show, hide, reorder, resize) columns that are remembered.
+- [ ] Every graph works in light and dark, shows values on hover, zooms, pans and opens detail on click, and has loading, empty and error states.
 - [ ] Numbers from outside say their source and time; estimates are labelled; missing values read "not reported".
 - [ ] I tabbed through the whole page: logical order, visible focus ring, skip link, focus trapped in dialogs and restored on close.
 - [ ] No emoji is used as an icon, and no uppercase or letter-spaced micro-label remains.

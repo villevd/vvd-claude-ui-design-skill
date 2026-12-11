@@ -10,3 +10,4 @@ Fixes too small for a handoff file. One line each, newest at the bottom: `YYYY-M
 2026-12-10 16:30 claude: ui-critique-loop region focus (shot.mjs --list/--selector/--full, SKILL.md 3b, plugin 1.17.0, CHANGELOG.md)
 2026-12-10 16:40 claude: check-image-models.mjs (finds usable image model; gpt-image-2 works for this key), SKILL.md 5b, CHANGELOG.md
 2026-12-10 claude mockup.mjs --mode direct (default) like ChatGPT, analyzed kept; skills/ui-critique-loop/scripts/mockup.mjs, SKILL.md, v1.18.0
+2026-12-11 claude: errors must be shown + 'Copy for AI' prompt button (SKILL.md section 3 Errors + checklist, plugin 1.22.0, CHANGELOG.md)

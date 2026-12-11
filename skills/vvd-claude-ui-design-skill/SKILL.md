@@ -107,7 +107,14 @@ Make errors actionable and fix them where they appear:
 - If the app can fix it safely, it fixes it without asking (counts that disagree: update the dependent value). Out-of-range input snaps to the nearest valid value instead of showing a red error.
 - Edit values on the row that reports the problem (name the recipient on the preflight row, show a thumbnail beside a low-resolution warning). One click per fix.
 - Setup (API key, sign-in, printer) appears where it is first needed, not buried in Settings, and external sign-ins open and complete automatically.
-- Every error banner has "Copy error". The copied text holds time, message, screen, app version and the last 10 user actions, so a bug report needs no follow-up question. Add "Retry" where it applies.
+- Surface every error to the user, never only in the console. Every error banner has a "Copy for AI" button that copies a ready-to-paste prompt, so the user can hand it to an AI assistant and get a fix without explaining anything. Add "Retry" where it applies. The prompt is plain text and holds:
+  - One opening line that says what to do: "This error happened in <app name> <version>. Find the cause and fix it."
+  - What the user was doing and what they expected, then what happened instead, in plain words.
+  - The exact error message, error code and stack trace (or the HTTP status, request URL without secrets, and response body).
+  - Context: time, screen or URL, app version and build, browser or OS, and the last 10 user actions.
+  - Where to look: the likely file or endpoint, when the app knows it.
+  - Never secrets, tokens, passwords or personal data; redact them before copying.
+  Show a short confirmation ("Copied") on click. A button that copies only the message is not enough.
 - No black screens, silent failures or disabled buttons with no reason. A startup failure has its own designed screen with the same copy and retry actions.
 - Guard every global key handler: `event.key` can be undefined (autofill, synthetic events), so `e.key?.toLowerCase()`. Fix the same bug in every handler, not just the one that crashed.
 - Browser storage has quotas. Keep large binary data (images, textures) in IndexedDB and only references in localStorage, catch `QuotaExceededError`, tell the user plainly that changes were not saved, and never drop the data silently.
@@ -473,7 +480,7 @@ Before finishing any interface task, verify:
 - [ ] The app has `/brand`, `/changelog` and `/tests` pages.
 - [ ] A disabled control says why, and a failed action leaves the screen unchanged.
 - [ ] No subtitle, reassurance or implementation note remains that gives the user nothing to do.
-- [ ] Every error is in plain words, has its fix beside it, and offers Copy error with recent actions.
+- [ ] Every error is in plain words, has its fix beside it, and is shown to the user, and offers "Copy for AI": a ready-to-paste prompt with what happened, the exact error, context and recent actions.
 - [ ] Pending work shows a spinner on its own button; no screen is frozen or greyed out.
 - [ ] Settings, panel sizes and choices persist across restarts; saving is automatic and visible.
 - [ ] The screen works on a phone: safe areas, 44 px targets, no hover-only actions.

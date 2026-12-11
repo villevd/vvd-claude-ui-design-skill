@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-11
+- Error banners now offer "Copy for AI": a ready-to-paste prompt with what the user was doing, the exact error, the app version and the last 10 actions, so an AI assistant can fix it right away. Errors must always be shown to the user.
+  fr: Les bannières d’erreur offrent maintenant « Copier pour l’IA » : une invite prête à coller avec ce que l’utilisateur faisait, l’erreur exacte, la version de l’application et les 10 dernières actions, pour qu’un assistant IA puisse la corriger tout de suite. Les erreurs doivent toujours être affichées à l’utilisateur.
 - New skill `beautify-cli` (`/vvd:beautify-cli`): makes a script's output clear and beautiful with a banner, numbered steps, green ticks, grey notes, yellow warnings, a summary box and a red failure box (red only for failures). Ships ready-made kits for PowerShell, bash and Node, and a renderer that turns the output into a PNG to check it.
   fr: Nouvelle skill `beautify-cli` (`/vvd:beautify-cli`) : rend la sortie d'un script claire et belle avec une bannière, des étapes numérotées, des coches vertes, des notes grises, des avertissements jaunes, un encadré de résumé et un encadré d'échec rouge (le rouge seulement pour les échecs). Fournit des modules prêts à l'emploi pour PowerShell, bash et Node, et un outil qui transforme la sortie en PNG pour la vérifier.
 - "Nicer graphs" now asks for a time range bar (1h, 1d, 7d, 1m, 3m, 6m, 1y, 2y, 5y, All time) that follows zooming, and for scrolling out to load more data in the background while the view keeps moving.

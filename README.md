@@ -85,6 +85,14 @@ Prend une capture de votre app en marche et l'envoie à un modèle OpenAI par vo
 ```
 Phrases qui le déclenchent : « Critique mon interface avec ChatGPT », « Fais une capture de l'app et améliore-la », « Donne-moi un deuxième avis sur ce design ».
 
+## Sixième skill : beautify-cli
+Transforme une sortie de script brute et bruyante en un déroulement clair et coloré : bannière encadrée, étapes numérotées, coches vertes, notes grises, avertissements jaunes, encadré de résumé et encadré rouge réservé aux échecs. Inclut des modules prêts à l'emploi pour PowerShell 5.1, bash et Node, et un outil qui dessine la sortie dans un PNG pour la voir avant de rien exécuter.
+
+```
+/vvd:beautify-cli
+```
+Phrases qui la déclenchent : « Embellis la ligne de commande », « Rends la sortie du script jolie », « Ajoute des couleurs à la sortie ».
+
 ## Pourquoi une vision commune
 
 Un agent repart d'une page blanche à chaque session : la qualité de son travail dépend de ce que vous avez pensé à lui dire. Écrire vos standards une seule fois, là où chaque session les lit (`AGENTS.md`, ces skills), rend votre jugement transférable : un agent l'applique même quand vous ne regardez pas. Gardez des règles permanentes courtes et séparées de l'historique, nommez les erreurs déjà payées, et faites monter une leçon d'une ligne de mémoire à une règle, puis à un script, à mesure qu'elle se répète. Chaque projet part alors de votre standard plutôt que de zéro.

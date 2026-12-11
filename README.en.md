@@ -85,6 +85,14 @@ Screenshots your running app and sends it to an OpenAI model through your local 
 ```
 Phrases that trigger it: "Critique my UI with ChatGPT", "Screenshot the app and improve it", "Get a second opinion on this design".
 
+## Sixth skill: beautify-cli
+Turns plain, noisy script output into a clear, colourful run: boxed banner, numbered steps, green ticks, grey notes, yellow warnings, a summary box and a red box for failures only. Includes drop-in helpers for PowerShell 5.1, bash and Node, and a renderer that paints the output into a PNG so you can see it before running anything.
+
+```
+/vvd:beautify-cli
+```
+Phrases that trigger it: "Beautify the command line", "Make the script output nice", "Add colors to the output".
+
 ## Why a shared vision
 
 An agent starts every session from a blank page, so the quality of its work depends on what you remembered to tell it. Writing your standards down once, where every session reads them (`AGENTS.md`, these skills), turns one person's taste into something an agent can apply while you are not watching. Keep standing rules short and separate from history, name the mistakes you have already paid for, and move a lesson from a memory line to a rule to a script as it repeats. Every project then starts from your standard instead of from zero.

@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-11
+- The quality skill now records what vvd-press-review actually did for items 7, 30, 31, 32 and 33: the build-defined version, a read-only test report written by a script, a changelog built into the bundle, and the owner's exception for projects that decide against CI.
+  fr: Le skill de qualité consigne maintenant ce que vvd-press-review a réellement fait pour les éléments 7, 30, 31, 32 et 33 : la version définie au build, un rapport des tests en lecture seule écrit par un script, un journal des modifications intégré au paquet, et l'exception du propriétaire pour les projets sans intégration continue.
+
 ## 2026-12-10
 - The mockup mode of `ui-critique-loop` now works like ChatGPT does by itself: one text call describes the finished picture with every label and value copied from the screenshot, then the image model redraws it with the screenshot as reference. Cheaper and truer to the real text. The old critique-first flow is still there with `--mode analyzed`.
   fr: Le mode maquette de `ui-critique-loop` fonctionne maintenant comme ChatGPT le fait de lui-même : un appel texte décrit l'image finale en copiant chaque libellé et chaque valeur de la capture, puis le modèle d'image la redessine avec la capture comme référence. Moins cher et plus fidèle au texte réel. L'ancien mode avec critique d'abord reste disponible avec `--mode analyzed`.

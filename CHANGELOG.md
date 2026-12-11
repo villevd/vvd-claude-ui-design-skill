@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-11
+- "Nicer graphs" now asks for a time range bar (1h, 1d, 7d, 1m, 3m, 6m, 1y, 2y, 5y, All time) that follows zooming, and for scrolling out to load more data in the background while the view keeps moving.
+  fr: « Nicer graphs » demande maintenant une barre de période (1 h, 1 j, 7 j, 1 m, 3 m, 6 m, 1 an, 2 ans, 5 ans, Tout) qui suit le zoom, et un défilement vers l'extérieur qui charge plus de données en arrière-plan pendant que la vue continue de bouger.
 - `ensure-high-quality` now audits graphs too (item 32b), against the new "Nicer graphs" rules.
   fr: `ensure-high-quality` vérifie maintenant aussi les graphiques (point 32b), selon les nouvelles règles « Nicer graphs ».
 - New "Nicer graphs" section in the design skill: find every graph in the app and make each one work in light and dark, show values on hover, zoom, pan, open detail on click, and have loading, empty and error states. Also added to the common mistakes and the final checklist.

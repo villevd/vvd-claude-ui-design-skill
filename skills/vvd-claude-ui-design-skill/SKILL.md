@@ -24,6 +24,7 @@ Check these before finishing any interface task. Each one is a frequent, visible
 - Text cut off with an ellipsis, content clipped by its box, or two elements overlapping.
 - ALL CAPS in buttons, pills, badges, headers, labels, tabs or toasts, including small wide-tracked micro-labels ("NAVIGATION", "PAID THIS MONTH").
 - An emoji used as an icon.
+- An unmotivated flourish (section 6): a glow, gradient, pulsing badge, tracked mono eyebrow or "Verified"/"Live" pill that communicates no state, or copy that leaks the build, the brief or the server's view.
 - A page that cannot be used with the keyboard alone, or a dialog that loses focus.
 - A missing state: no empty state, no loading state, no error recovery, no reason on a disabled control.
 - Vague labels such as "Submit", "OK", "Execute" or "Processing...".
@@ -206,24 +207,39 @@ Never use all capitals in the interface: not in buttons, pills, badges, chips, t
 
 Never use an emoji as an icon, bullet, button glyph, status marker or empty-state picture. Emojis render differently on every operating system, ignore the theme colors, cannot be sized or aligned to the text, and read as unfinished. Use the product's own SVG icon set (one family, one stroke weight, sized to the text and colored with `currentColor`). Emojis are fine only inside text the user wrote. Review existing code and remove them from the interface.
 
-## 6. Avoid generic AI-generated design
+## 6. Avoid generic AI-generated design: the motivated move
 
-Do not default to a generic dashboard aesthetic. Avoid:
+In film, an unmotivated camera move ("look at me, I'm a director") is the worst sin: a pan must follow something that matters to the story. The UI equivalent is a flourish that exists only to show the creator knew the trick: parallax for its own sake, glowing orbs, glass blur, a pulsing dot, a tiny technical tag above a heading. Every visual element must orient the user, communicate a state, or reduce effort. If a choice only exists to announce that it could be made, delete it.
 
-- Excessive cards and nested containers
-- Unnecessary gradients, glow effects, and glassmorphism
-- Excessively rounded components
-- Decorative icons that communicate nothing
-- Arbitrary accent colors
+Ask of each gradient, border, animation, badge and label: "Does this communicate a state change or guide attention to the next action?" If not, cut it. "It looked too plain without it" is the red flag.
+
+Why models produce slop, so you can catch it in your own output:
+
+- **Statistical mean.** Unconstrained, choices converge on the average 2019 to 2024 template: indigo or violet buttons, 135-degree gradients, rounded cards, Inter, a 3-column feature grid.
+- **Flamboyance reward.** Output that looks busy and complete at a glance scores better than quiet restraint, so decoration piles up.
+- **Context leakage.** Instructions given to you ("run it in the browser", "one app for the whole campus") leak onto the screen as copy. The user never saw the brief.
+- **Over-correction.** Avoiding the purple template lands on the next average (see "Second-order slop" below).
+
+### Smells to remove
+
+- **Tactical furniture.** Small tracked monospace eyebrows, numbered section tags, `//` prefixes and fake system strings ("01 / Configuration module", "System status: optimal") above headings. If the heading says it, the tag is noise. Monospace is for real ids, paths, serial numbers and terminal output only.
+- **Context leakage in copy.** Never explain the build tool, architecture, privacy mechanics or the brief ("Built with X", "Processed locally in your browser" on an internal tool, "Real services, no mocks"). Never show the server's or database's view instead of the person's: "Your upload is in the queue" and "Not processed yet" become what it means for them; a button "Save 3 contacts as known people" names a database field, so use the person's words. Audit every string through the user's eyes.
+- **Fake telemetry.** Pulsing green dots and badges such as "Active", "Verified", "Live", "Synced" or "System ready" on things that are always in that state. A badge appears only for an exceptional or changing state ("Disconnected", "Syncing, 3 left", "Failed"). Never animate a badge unless it stands for work in flight right now.
+- **Purple and aurora.** No default indigo or violet, no diagonal gradients, no blurry background blobs. Ground the palette in neutrals plus one deliberate accent taken from the product's identity, and prefer a flat solid color to a gradient.
+- **Fingernail cards and card inception.** No tab or pill sticking out of a card's top edge, no cards inside cards inside an `auto-fit` grid of identical bordered boxes. Separate content with spacing, divider rules and type contrast. Make the primary workspace large and secondary detail compact; equal boxes mean no priority was chosen.
+- **Emoji and icon decoration.** See "No emojis as icons" in section 5. An icon is kept only when it adds meaning, from one family and one weight.
+- **Marketing voice.** Elevate, supercharge, unleash, streamline, empower, unlock, transform, seamless, intuitive, "your command center", "not just X, it's Y", welcome banners with enthusiasm, login screens with several slogans. Write literal, humble copy: "Assign bugs, track progress, ship updates", not "Supercharge your team's velocity". A hint that repeats its button, and a disabled button that holds an instruction ("Select items to import"), are the same smell: name the action, show the reason in a tooltip.
+- **Second-order slop.** Cream or oatmeal paper, a high-contrast editorial serif with a monospace pairing, terracotta or sage accents, `//` on tech headings. It is the new average. Match the look to the real medium and domain: an inventory tracker should not look like an antique catalogue.
+
+### Also avoid
+
+- Glow effects, glassmorphism and scroll parallax with no job to do
+- Excessively rounded components and shadows on everything
 - Large headings that waste usable space
-- Excessive badges and pills
-- Gratuitous animations
-- Repeated section headers
-- Dashboard statistics without actionable value
-- Excessive whitespace in information-dense professional apps
-- Dense interfaces with no meaningful visual organization
+- Repeated section headers and dashboard statistics without actionable value
+- Excessive whitespace in information-dense professional apps, and dense interfaces with no visual organization
 
-Every visual element must serve a functional, communicative, or intentional aesthetic purpose. The result should feel designed for the product, not assembled from a template.
+The result should feel designed for the product, not assembled from a template. Build tools that get out of the way.
 
 ## 7. Interaction design
 
@@ -476,6 +492,9 @@ Before finishing any interface task, verify:
 - [ ] Numbers from outside say their source and time; estimates are labelled; missing values read "not reported".
 - [ ] I tabbed through the whole page: logical order, visible focus ring, skip link, focus trapped in dialogs and restored on close.
 - [ ] No emoji is used as an icon, and no uppercase or letter-spaced micro-label remains.
+- [ ] Every animation, gradient, border and badge communicates a state or guides attention. No eyebrow tag, no badge for a permanent normal state, no pulsing dot that is not live work.
+- [ ] No copy leaks the tech stack, the architecture, the brief or the server's state; no marketing verbs (elevate, supercharge, unleash, seamless); no hint that repeats its button.
+- [ ] The palette is neutrals plus one deliberate accent: no default indigo, no aurora blobs, no cream-serif "tasteful" template, no wall of identical bordered cards.
 - [ ] The URL changes as I interact (menu, dialog, tab, filter, sort, selection); after a refresh the same state returns.
 - [ ] The app has `/brand`, `/changelog` and `/tests` pages.
 - [ ] A disabled control says why, and a failed action leaves the screen unchanged.

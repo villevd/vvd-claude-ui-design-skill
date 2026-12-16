@@ -1,6 +1,6 @@
 ---
 name: vvd-claude-ui-design-skill
-description: UI/UX design principles for building, redesigning, or reviewing any interface (web, desktop, mobile). Covers user-centered design, visual hierarchy, progressive disclosure, state handling (empty, loading, error, success), microcopy, design systems, accessibility, interaction feedback, and a final UX checklist. Use this skill whenever the user asks to design, build, restyle, improve, polish, or review a UI, screen, form, dialog, dashboard, layout, component, or user flow, or mentions UX, usability, microcopy, empty states, error messages, accessibility, or "make it look/feel better", even if they do not say "design".
+description: UI/UX design principles for building, redesigning, or reviewing any interface (web, desktop, mobile). Covers user-centered design, visual hierarchy, progressive disclosure, state handling (empty, loading, error, success), microcopy, design systems, accessibility, interaction feedback, console and terminal output, and a final UX checklist. Use this skill whenever the user asks to design, build, restyle, improve, polish, or review a UI, screen, form, dialog, dashboard, layout, component, or user flow, or mentions UX, usability, microcopy, empty states, error messages, accessibility, or "make it look/feel better", even if they do not say "design".
 ---
 
 # UI/UX Design Principles
@@ -359,6 +359,22 @@ Every chart, graph, sparkline and map in an app is an instrument to explore, not
 - **Fast.** Thousands of points stay smooth: canvas, decimation and no redraw on every mouse move.
 - **Prove it.** Screenshot each graph in light and dark, then drive hover, wheel zoom, drag pan, a click and Reset in the browser and confirm each reacts.
 
+## 9b. Console output
+
+The terminal window of a server, launcher or script is a screen of the product: someone reads it to learn whether it works and what to do. Design it like one. For one-off scripts, `beautify-cli` has ready-made kits.
+
+- **Banner first.** The app name in large block letters (80 columns at most), then a few grey facts: version and commit, data folder, log file.
+- **A clear "ready" box** once the server really listens (not before): the URL to open, and what closing the window stops. Open the browser from that same moment, never on a fixed delay.
+- **Boxed notices** for anything that needs a person: already running, port taken, start-up failed, old process stopped. Plain words, then the exact command or key that fixes it. Check the port and the single-instance lock before starting, so a bind error never reaches the screen as a stack trace.
+- **Aligned log lines:** `HH:MM:SS LEVEL   module.function:line   message`, padded so messages start in the same column. Timestamp on every line. HTTP lines read `POST 403 /api/posts`.
+- **Color has one meaning each.** Green done, cyan structure and time, grey secondary, yellow look at this, red failure only. Bright variants: dim blue and dark grey are unreadable in Windows PowerShell. The level word carries the meaning when color is off.
+- **Quiet console, complete file.** Hide framework start and stop chatter and successful page and asset reads; keep writes, 4xx, 5xx, warnings and errors. The rotating log file gets everything, in plain text without color codes. Route the server's own loggers (uvicorn: `log_config=None`) through the same handlers, and silence libraries that print URLs holding tokens.
+- **Long work announces itself:** a line when it starts and one when it ends, with the count or the file it produced. A silent window looks frozen.
+- **Degrade cleanly.** No color when the output is not a terminal or `NO_COLOR` is set; force UTF-8 (`chcp 65001`, `PYTHONUTF8=1`, reconfigure stdout); `.bat` and `.ps1` sources stay ASCII. Set the window title. Banner and color code never raises: decoration must not stop the program.
+- **The window stays open on failure** (`pause` in the launcher), so the reason can be read.
+- **One language**, the product's, in banners, boxes, prompts and messages.
+- **Prove it.** Run it, including the already-running and port-taken paths, render the output to a PNG and look at it.
+
 ## 10. Trust, provenance and remembered state
 
 - **Say where a number comes from and when.** Show the source and fetch time of figures that come from outside the screen (a "fetched 10:42" caption, a tooltip, a provenance chip). A missing value reads "not reported", never `0`, `-`, or a guess.
@@ -508,6 +524,7 @@ Before finishing any interface task, verify:
 - [ ] All controls perform their intended actions, and existing functionality and data integrity are preserved.
 - [ ] The interface remains responsive: long lists are virtualized, with no needless re-renders or repeated requests.
 - [ ] Each change has a stated reason and a priority, and no change is made only for taste.
+- [ ] The console has a banner, a ready box with the URL, aligned colored lines, boxed failures with their fix, a plain log file, and no start-up stack trace for a known cause.
 
 ## 15. Design autonomy
 

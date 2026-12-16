@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-16
+- The design skill now covers console output: a banner, a clear ready box with the address, boxed failures that say how to fix them, aligned colored log lines, a quiet window with a complete log file, and clean plain text when color is off.
+  fr: La skill de design couvre maintenant la console : une bannière, un encadré « prêt » avec l’adresse, des encadrés d’échec qui disent comment corriger, des lignes de journal colorées et alignées, une fenêtre sobre avec un fichier journal complet et du texte propre sans couleur.
+
 ## 2026-12-14
 - The design skill now judges every flourish by one question: does it communicate a state or guide the next action? New rules remove tracked mono eyebrows, permanent "Active" or "Verified" badges, pulsing dots that are not live work, default purple and aurora blobs, fingernail and nested cards, marketing verbs, and copy that leaks the tech stack, the brief or the server's view. It also warns against the cream-and-serif "tasteful" template.
   fr: La skill de design juge maintenant chaque fioriture avec une seule question : communique-t-elle un état ou guide-t-elle la prochaine action? De nouvelles règles retirent les étiquettes techniques en monospace, les badges « Actif » ou « Vérifié » permanents, les points qui pulsent sans travail en cours, le violet par défaut et les halos, les cartes à languette et imbriquées, les verbes publicitaires, et les textes qui exposent la pile technique, le mandat ou la vue du serveur. Elle met aussi en garde contre le style « chic » crème et serif.

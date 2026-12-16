@@ -1,5 +1,7 @@
 # Changelog
 ## 2026-12-16
+- The design skill now asks every app for a wiki (guide, technical details, competitors), an API reference, settings and appearance, a profile and a help page.
+  fr: La skill de design demande maintenant à chaque application un wiki (guide, détails techniques, concurrents), une référence d’API, des réglages et l’apparence, un profil et une page d’aide.
 - The design skill now covers console output: a banner, a clear ready box with the address, boxed failures that say how to fix them, aligned colored log lines, a quiet window with a complete log file, and clean plain text when color is off.
   fr: La skill de design couvre maintenant la console : une bannière, un encadré « prêt » avec l’adresse, des encadrés d’échec qui disent comment corriger, des lignes de journal colorées et alignées, une fenêtre sobre avec un fichier journal complet et du texte propre sans couleur.
 

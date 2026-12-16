@@ -381,6 +381,12 @@ The terminal window of a server, launcher or script is a screen of the product: 
 - **Never show an estimate as confirmed.** Keep exact values and estimates visually distinct and labelled (an estimated window is not an exact date).
 - **Every view is a link, and the URL changes as the user interacts.** Page, tab, filter, sort, search text, open menu, drawer, dialog, expanded section and selected item are written to the URL the moment they change, so a refresh, Back, or a pasted link returns to the same state (open menu included). Push a history entry for navigation and overlays (Back closes the dialog), replace it for typing and dragging, and omit defaults to keep URLs short.
 - **Standard pages.** Every web app has `/brand` (a living style guide built from the real tokens and components), `/changelog` (the changelog in the user's language, newest first), `/tests` (the latest generated test report), `/status` (is everything working now), `/health` (version, uptime and dependency details) and `/performance` (measured response times and Core Web Vitals). See `ensure-high-quality`. A shared link to an item opens it and highlights it for a moment, even if the current filters would have hidden it. Add a "Copy link" action to cards.
+- **App pages.** Beside the standard pages, an app has these, in one shared layout with the same navigation, theme, languages and a way back to the app:
+  - `/wiki`: what the app is for and how to do the common tasks, with `/wiki/technical` (architecture, data, security, how to check it) and `/wiki/competitors` (similar products, with source and fetch date).
+  - `/api`: the API that controls the app, listed from the running routes (never a hand-kept copy), searchable, with a copy-ready example for reading and one for writing. Everything the screen can do, the API can do.
+  - `/settings`: only settings that change something, saved automatically with a visible Saved state and also writable through the API. `/settings/theme`: mode, color theme and text size, applied at once on every page.
+  - `/profile`: the user's own details, validated, never required to use the app.
+  - `/help`: the common tasks and the keyboard shortcuts.
 - **Attributed text.** A field the AI drafted says so beneath it: "Written by AI from your changes. Edit it freely." The draft fills the box only when it is empty, never over what the user typed. "Write again" replaces the text on request, and a failed draft says "Could not write one. Type your own." beside the field.
 - **Estimates are marked.** Projections carry "est." in the label ("week average, est."). A locked switch or disabled control gives its reason in its tooltip ("Locked by your team policy").
 - **Remember choices.** Reopen on the last tab, keep the last filters, columns and density, and remember wizard answers, scoped per browser. Offer "Reset view" where memory could confuse.
@@ -512,7 +518,7 @@ Before finishing any interface task, verify:
 - [ ] No copy leaks the tech stack, the architecture, the brief or the server's state; no marketing verbs (elevate, supercharge, unleash, seamless); no hint that repeats its button.
 - [ ] The palette is neutrals plus one deliberate accent: no default indigo, no aurora blobs, no cream-serif "tasteful" template, no wall of identical bordered cards.
 - [ ] The URL changes as I interact (menu, dialog, tab, filter, sort, selection); after a refresh the same state returns.
-- [ ] The app has `/brand`, `/changelog` and `/tests` pages.
+- [ ] The app has `/brand`, `/changelog`, `/tests`, `/wiki`, `/api`, `/settings`, `/settings/theme`, `/profile` and `/help` pages.
 - [ ] A disabled control says why, and a failed action leaves the screen unchanged.
 - [ ] No subtitle, reassurance or implementation note remains that gives the user nothing to do.
 - [ ] Every error is in plain words, has its fix beside it, and is shown to the user, and offers "Copy for AI": a ready-to-paste prompt with what happened, the exact error, context and recent actions.

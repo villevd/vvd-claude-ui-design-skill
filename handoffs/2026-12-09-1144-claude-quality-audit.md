@@ -1,4 +1,5 @@
 # Quality audit of the plugin repo
+- **Status:** done
 
 - **Agent:** claude (Sonnet 5.5)
 - **Asked at:** 2026-12-09 11:44 (local)
@@ -12,7 +13,7 @@ Update the vvd skills, audit every item of ensure-high-quality, fix the failures
 - [x] Audit all 43 items (table in the reply)
 - [x] Fix: tmp/ ignored, README said private, AGENTS.md project section, CI + check script, repo description
 - [x] changelog line: none, not user-visible
-- [ ] checks pass; committed; on `main`
+- [x] checks pass; committed; on `main`
 
 ## Decisions
 - Items 1-12, 14-15, 17-32, 34, 36, 40-43: n/a, the repo is a plugin of two Markdown skills, with no UI, server, API or database.

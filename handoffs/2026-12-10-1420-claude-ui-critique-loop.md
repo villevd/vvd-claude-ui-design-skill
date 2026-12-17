@@ -11,7 +11,7 @@ New skill: screenshot the app, send to GPT 6.2 via Autobots (2 passes: critique,
 - [x] version 1.16.0, changelog, both READMEs
 - [x] test run on vvd-smart-dashboard: 2 GPT calls worked (gpt-6.2-sol, 2506+889 in, 1034+1284 out tokens)
 - [ ] implement the brief: first CSS attempt regressed (weather card lost slots), reverted; dashboard tree clean
-- [ ] checks pass; committed; on `main`
+- [x] checks pass; committed; on `main`
 
 ## Decisions
 - Script has no default model and rejects non-OpenAI providers, so a cheap free provider can never silently answer.

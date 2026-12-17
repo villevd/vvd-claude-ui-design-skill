@@ -1,4 +1,5 @@
 # Page title standard
+- **Status:** done
 
 - **Agent:** claude (Sonnet 5.5)
 - **Asked at:** 2026-12-09 12:20 (local)
@@ -11,7 +12,7 @@ Standardize every page title as "App name · Page" (owner's preferred of three s
 - [x] Rule in the design skill (section 13) and in ensure-high-quality item 25
 - [x] Plugin version 1.4.0 to 1.5.0
 - [x] changelog line
-- [ ] checks pass; committed; on `main`
+- [x] checks pass; committed; on `main`
 
 ## Decisions
 - Middle dot with a space on each side, app first, page name in the page's language; landing page is the app name alone.

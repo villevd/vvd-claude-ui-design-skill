@@ -1,4 +1,5 @@
 # Add Autobots UI patterns to the design skill
+- **Status:** done
 
 - **Agent:** claude (Haiku 5.5)
 - **Asked at:** 2026-12-10 06:37 (UTC, from the project thread)
@@ -13,8 +14,8 @@ Study the UI practices of the Autobots app (repo AldeRoberge/autobots) and add t
 - [x] Bump plugin version 1.6.0 to 1.7.0 in `.claude-plugin/plugin.json`
 - [x] Changelog line (EN and FR)
 - [x] `node scripts/check.mjs` passes
-- [ ] Commit, push `claude/project-thread-z960j3`, open draft PR to `main`
-- [ ] Mark ready, assign AldeRoberge, request review, merge when checks pass
+- [x] Commit, push `claude/project-thread-z960j3`, open draft PR to `main`
+- [x] Mark ready, assign AldeRoberge, request review, merge when checks pass
 
 ## Decisions
 - Patterns taken only where Autobots has working code: each one names the file it comes from in the reasoning, not in the skill text (the skill stays product-neutral).

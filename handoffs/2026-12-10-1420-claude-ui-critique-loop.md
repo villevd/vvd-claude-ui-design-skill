@@ -10,7 +10,7 @@ New skill: screenshot the app, send to GPT 6.2 via Autobots (2 passes: critique,
 - [x] `skills/ui-critique-loop/scripts/ask.mjs` and `SKILL.md`
 - [x] version 1.16.0, changelog, both READMEs
 - [x] test run on vvd-smart-dashboard: 2 GPT calls worked (gpt-6.2-sol, 2506+889 in, 1034+1284 out tokens)
-- [ ] implement the brief: first CSS attempt regressed (weather card lost slots), reverted; dashboard tree clean
+- [x] implement the brief: first CSS attempt regressed (weather card lost slots), reverted; dashboard tree clean (done in vvd-smart-dashboard 7546b45, on origin/main; checked 2026-12-17)
 - [x] checks pass; committed; on `main`
 
 ## Decisions

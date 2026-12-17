@@ -16,7 +16,7 @@ Reading taken: the uppercase CSS fix is in the storage repo, which is outside th
 - [x] Design skill: mistakes list on top, rules grouped, duplicates merged, no rule dropped
 - [x] check.mjs: version bump, fr: pairs, no em dashes; CI fetches full history
 - [x] Em dashes removed from .gitignore comments (the new check found them)
-- [ ] Storage uppercase CSS (not in this repo, see OPEN.md)
+- [x] Storage uppercase CSS (not in this repo, see OPEN.md): done in storage bd087088, 2026-12-17
 - [x] checks run; committed on branch; draft PR opened
 
 ## Decisions
